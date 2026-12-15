@@ -17,7 +17,7 @@ sources, source-file hashes, tool versions).
 | `node scripts/check-media.mjs` | **151 / 151** pass |
 | `python3 scripts/voice/asr_check.py` (Whisper small) | mean character error zh 0.276, word error en 0.014 (see note) |
 | Deployed site (`su3037.github.io`) | **not verified from the build machine**: its network policy blocks that host. The `pages` workflow's `verify` job runs `tests/browser.mjs --base <live URL>` and `tests/browser-python.mjs` against the deployment once Pages is enabled (`docs/handoff-state.md`). |
-| `sh scripts/clean-rebuild.sh` | not run in this session (time); the CI `Data build is reproducible` step rebuilds data, clocks, captions, the Python bundle and zip from a clean checkout and diffs them |
+| `sh scripts/clean-rebuild.sh` | clean rebuild OK: every rebuilt output (data, clocks, captions, Python bundle, zip) is identical to the committed one, unit tests pass in the clean clone, and the re-rendered advanced.zh 40–44 s matches the committed film at PSNR 55.9 dB. The CI `Data build is reproducible` step repeats the data part on every push |
 
 ## Films
 

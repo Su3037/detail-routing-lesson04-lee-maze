@@ -6,6 +6,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 git clone -q "$SRC" "$TMP/repo"
 cd "$TMP/repo"
+npm ci --silent >/dev/null
 echo "== clean clone at $(git rev-parse --short HEAD) in $TMP/repo"
 node scripts/build.mjs
 for f in site/data/fixtures.json site/data/films/*.json site/media/*.vtt media-source/transcripts/*.md site/slides/manifest.json site/downloads/lee-maze-python.zip; do
