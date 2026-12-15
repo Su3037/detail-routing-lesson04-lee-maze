@@ -1,0 +1,284 @@
+{
+ "id": "advanced",
+ "kind": "reading",
+ "title": {
+  "zh": "进阶 · 例子、反例与边界",
+  "en": "Advanced · Examples, counterexamples and limits"
+ },
+ "chapters": {
+  "01": {
+   "zh": "源码的例子",
+   "en": "The source example"
+  },
+  "02": {
+   "zh": "长度与平局",
+   "en": "Length and ties"
+  },
+  "03": {
+   "zh": "实现的坑",
+   "en": "Implementation traps"
+  },
+  "04": {
+   "zh": "端点与失败",
+   "en": "Endpoints and failure"
+  },
+  "05": {
+   "zh": "边界",
+   "en": "Limits"
+  }
+ },
+ "cues": [
+  {
+   "id": "a01",
+   "scene": "a_title",
+   "chapter": "01",
+   "layout": "title",
+   "title": {
+    "zh": "进阶：例子、反例与边界",
+    "en": "Advanced: examples, counterexamples and limits"
+   },
+   "lines": [
+    {
+     "zh": "精讲片给出了算法。这一片问：哪里容易出错，边界在哪里？",
+     "en": "The concise film gave the algorithm. This one asks: where does it go wrong, and where does it stop?",
+     "hold": 3
+    },
+    {
+     "zh": "每一节都用一个能推翻捷径的小例子回答。",
+     "en": "Each section answers with a small example that breaks a shortcut.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "a02",
+   "scene": "a_straight",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "那个“绕行”其实是直线",
+    "en": "The 'detour' is a straight line"
+   },
+   "lines": [
+    {
+     "zh": "原课程说：(4,1) 到 (7,1) 要绕过障碍 (5,2,2,2)。",
+     "en": "The source says (4,1) to (7,1) detours around blockage (5,2,2,2).",
+     "hold": 4
+    },
+    {
+     "zh": "可障碍只占 y = 2、3 两行：y = 1 这一行是空的，三步直走就到。",
+     "en": "But the blockage covers only rows y = 2 and 3: row y = 1 is free, three straight steps.",
+     "hold": 4.5
+    }
+   ]
+  },
+  {
+   "id": "a03",
+   "scene": "a_detour",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "真正的绕行",
+    "en": "A real detour"
+   },
+   "lines": [
+    {
+     "zh": "把两端放到 y = 2：(4,2) 到 (7,2)，直线被挡住了。",
+     "en": "Put both ends on y = 2: (4,2) to (7,2), and the straight line is blocked.",
+     "hold": 4
+    },
+    {
+     "zh": "最短路从下面绕：五步。从上面绕要七步。",
+     "en": "The shortest route goes underneath: five steps. Going over the top takes seven.",
+     "hold": 4
+    }
+   ]
+  },
+  {
+   "id": "a04",
+   "scene": "a_bound",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "曼哈顿只是下界",
+    "en": "Manhattan is only a bound"
+   },
+   "lines": [
+    {
+     "zh": "曼哈顿距离 |dx| + |dy| 只是下界：没有障碍时才一定能达到。",
+     "en": "The Manhattan distance |dx| + |dy| is only a lower bound, reached for sure only without blockages.",
+     "hold": 4
+    },
+    {
+     "zh": "墙把 4 变成 8。BFS 不猜，它一层层量出来。",
+     "en": "The wall turns 4 into 8. BFS does not guess; it measures layer by layer.",
+     "hold": 3.5
+    }
+   ]
+  },
+  {
+   "id": "a05",
+   "scene": "a_ties",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "最短路不止一条",
+    "en": "More than one shortest path"
+   },
+   "lines": [
+    {
+     "zh": "绕过中间那一格，上绕、下绕都是 6 步。",
+     "en": "Around the middle cell, over or under, both take 6 steps.",
+     "hold": 3.5
+    },
+    {
+     "zh": "哪一条被选中，取决于邻居顺序。判分只看合法和长度，不看走的是哪一条。",
+     "en": "Which one is chosen depends on the neighbour order. Grading checks legality and length, not which route.",
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "id": "a06",
+   "scene": "a_visited",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "出队才标记？",
+    "en": "Marking on pop?"
+   },
+   "lines": [
+    {
+     "zh": "如果等到出队时才标记已发现，同一个格会被放进队列好几次。",
+     "en": "If a cell is marked only when it leaves the queue, it can join the queue several times.",
+     "hold": 4.5
+    },
+    {
+     "zh": "长度也许还对，可入队次数变多了。入队时就标记，每格只进一次。",
+     "en": "The length may still be right, but the queue does more work. Mark on enqueue: each cell joins once.",
+     "hold": 4.5
+    }
+   ]
+  },
+  {
+   "id": "a07",
+   "scene": "a_stack",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "把队列换成栈",
+    "en": "A stack instead of a queue"
+   },
+   "lines": [
+    {
+     "zh": "把先进先出换成后进先出，就成了深度优先：它也能走到终点。",
+     "en": "Swap first-in first-out for last-in first-out and you get depth-first search: it still reaches the goal.",
+     "hold": 4.5
+    },
+    {
+     "zh": "可走到的路不一定最短。没有一层层的顺序，第一次到达就不再是最少步数。",
+     "en": "But its route need not be shortest. Without the layer order, the first arrival is no longer the fewest steps.",
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "id": "a08",
+   "scene": "a_same",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "起点就是终点",
+    "en": "Start equals goal"
+   },
+   "lines": [
+    {
+     "zh": "起点就是终点：如果它是空格，路径就是这一格，0 步。",
+     "en": "Start equals goal: if that cell is free, the path is the single cell, 0 steps.",
+     "hold": 3.5
+    },
+    {
+     "zh": "如果它被挡住，就要报告“端点被挡”。原代码先走捷径再查障碍，会把它当成成功。",
+     "en": "If it is blocked, report a blocked endpoint. The source takes the shortcut before checking, and calls it a success.",
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "id": "a09",
+   "scene": "a_noway",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "没有路，就说没有路",
+    "en": "No path means no path"
+   },
+   "lines": [
+    {
+     "zh": "整列墙隔开终点：队列被取空，结果是“没有路”。",
+     "en": "A full wall cuts off the goal: the queue runs empty and the result is no path.",
+     "hold": 3.5
+    },
+    {
+     "zh": "原课程的包装函数这时会直接连起点和终点，穿过障碍。本课保留失败，不画假路径。",
+     "en": "The source's wrapper then joins start and goal directly, through the wall. This lesson keeps the failure and draws no fake route.",
+     "hold": 5
+    }
+   ]
+  },
+  {
+   "id": "a10",
+   "scene": "a_limits",
+   "chapter": "05",
+   "layout": "board",
+   "title": {
+    "zh": "它不能告诉你什么",
+    "en": "What it cannot tell you"
+   },
+   "lines": [
+    {
+     "zh": "Lee 只在格子上数步数：不看金属层、通孔、拐弯、拥塞或时序。",
+     "en": "Lee counts steps on cells only: no metal layers, vias, bends, congestion or timing.",
+     "hold": 4
+    },
+    {
+     "zh": "占满的走线轨道不会自动变成障碍，除非你把它写进障碍表。",
+     "en": "A full track is not a blockage unless you put it in the blocked set.",
+     "hold": 4
+    },
+    {
+     "zh": "要带代价，就要 Dijkstra 或 A*：那是下一课。",
+     "en": "Costs need Dijkstra or A*: that is the next lesson.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "a11",
+   "scene": "a_summary",
+   "chapter": "05",
+   "layout": "summary",
+   "title": {
+    "zh": "小结",
+    "en": "Summary"
+   },
+   "lines": [
+    {
+     "zh": "先校验，再搜索；入队即标记；父格表重建路径。",
+     "en": "Validate, then search; mark on enqueue; rebuild the path from parents.",
+     "hold": 3
+    },
+    {
+     "zh": "无效输入、端点被挡、没有路：三种不同的报告。",
+     "en": "Invalid input, blocked endpoint, no path: three different reports.",
+     "hold": 3
+    },
+    {
+     "zh": "下面的实验台可以从任意一帧接着试。",
+     "en": "The lab below can pick up from any frame.",
+     "hold": 3
+    }
+   ]
+  }
+ ]
+}

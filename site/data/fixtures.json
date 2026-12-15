@@ -1,0 +1,743 @@
+{
+ "schema": 1,
+ "neighbourOrder": [
+  "+x",
+  "-x",
+  "+y",
+  "-y"
+ ],
+ "mazes": {
+  "tiny": {
+   "title": {
+    "zh": "小例子 4 × 3",
+    "en": "Tiny 4 × 3"
+   },
+   "nx": 4,
+   "ny": 3,
+   "start": [
+    0,
+    0
+   ],
+   "goal": [
+    3,
+    0
+   ],
+   "blocked": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "expect": {
+    "steps": 7,
+    "path": [
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "discovered": 10
+   }
+  },
+  "open5": {
+   "title": {
+    "zh": "空网格 5 × 5",
+    "en": "Open 5 × 5"
+   },
+   "nx": 5,
+   "ny": 5,
+   "start": [
+    0,
+    0
+   ],
+   "goal": [
+    4,
+    4
+   ],
+   "blocked": [],
+   "expect": {
+    "steps": 8
+   }
+  },
+  "wallGap": {
+   "title": {
+    "zh": "墙与缺口",
+    "en": "Wall with a gap"
+   },
+   "nx": 5,
+   "ny": 5,
+   "start": [
+    0,
+    2
+   ],
+   "goal": [
+    4,
+    2
+   ],
+   "blocked": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "expect": {
+    "steps": 8,
+    "manhattan": 4
+   }
+  },
+  "srcStraight": {
+   "title": {
+    "zh": "源码例子：(4,1)→(7,1)",
+    "en": "Source example (4,1)→(7,1)"
+   },
+   "nx": 12,
+   "ny": 8,
+   "start": [
+    4,
+    1
+   ],
+   "goal": [
+    7,
+    1
+   ],
+   "blocked": [],
+   "rects": [
+    [
+     5,
+     2,
+     2,
+     2
+    ]
+   ],
+   "expect": {
+    "steps": 3,
+    "path": [
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ]
+    ]
+   }
+  },
+  "srcDetour": {
+   "title": {
+    "zh": "真正的绕行：(4,2)→(7,2)",
+    "en": "A real detour (4,2)→(7,2)"
+   },
+   "nx": 12,
+   "ny": 8,
+   "start": [
+    4,
+    2
+   ],
+   "goal": [
+    7,
+    2
+   ],
+   "blocked": [],
+   "rects": [
+    [
+     5,
+     2,
+     2,
+     2
+    ]
+   ],
+   "expect": {
+    "steps": 5,
+    "path": [
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      2
+     ]
+    ]
+   }
+  },
+  "unreachable": {
+   "title": {
+    "zh": "无路可走",
+    "en": "No path"
+   },
+   "nx": 3,
+   "ny": 3,
+   "start": [
+    0,
+    1
+   ],
+   "goal": [
+    2,
+    1
+   ],
+   "blocked": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "expect": {
+    "steps": null
+   }
+  },
+  "same": {
+   "title": {
+    "zh": "起点即终点",
+    "en": "Start = goal"
+   },
+   "nx": 3,
+   "ny": 3,
+   "start": [
+    1,
+    1
+   ],
+   "goal": [
+    1,
+    1
+   ],
+   "blocked": [],
+   "expect": {
+    "steps": 0,
+    "path": [
+     [
+      1,
+      1
+     ]
+    ]
+   }
+  },
+  "sameBlocked": {
+   "title": {
+    "zh": "被挡住的同一点",
+    "en": "Blocked start = goal"
+   },
+   "nx": 3,
+   "ny": 3,
+   "start": [
+    1,
+    1
+   ],
+   "goal": [
+    1,
+    1
+   ],
+   "blocked": [
+    [
+     1,
+     1
+    ]
+   ],
+   "expect": {
+    "status": "blocked-endpoint"
+   }
+  },
+  "twoWays": {
+   "title": {
+    "zh": "两条最短路",
+    "en": "Two shortest routes"
+   },
+   "nx": 5,
+   "ny": 3,
+   "start": [
+    0,
+    1
+   ],
+   "goal": [
+    4,
+    1
+   ],
+   "blocked": [
+    [
+     2,
+     1
+    ]
+   ],
+   "expect": {
+    "steps": 6
+   }
+  },
+  "sourceEF": {
+   "title": {
+    "zh": "源码实例：线网 E–F（引脚已挪出）",
+    "en": "Source instance: net E–F (pins nudged)"
+   },
+   "nx": 12,
+   "ny": 8,
+   "start": [
+    4,
+    3
+   ],
+   "goal": [
+    7,
+    3
+   ],
+   "blocked": [],
+   "rects": [
+    [
+     5,
+     2,
+     2,
+     2
+    ]
+   ],
+   "expect": {
+    "steps": 5
+   }
+  },
+  "repair": {
+   "title": {
+    "zh": "修路：移走一格",
+    "en": "Repair: remove one cell"
+   },
+   "nx": 6,
+   "ny": 4,
+   "start": [
+    0,
+    1
+   ],
+   "goal": [
+    5,
+    1
+   ],
+   "blocked": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "expect": {
+    "steps": null
+   }
+  },
+  "layerQ": {
+   "title": {
+    "zh": "预测波前",
+    "en": "Predict the wavefront"
+   },
+   "nx": 6,
+   "ny": 5,
+   "start": [
+    1,
+    2
+   ],
+   "goal": [
+    5,
+    2
+   ],
+   "blocked": [
+    [
+     3,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "expect": {
+    "steps": 8
+   }
+  },
+  "transfer": {
+   "title": {
+    "zh": "迁移：L 形障碍",
+    "en": "Transfer: L-shaped block"
+   },
+   "nx": 7,
+   "ny": 5,
+   "start": [
+    0,
+    0
+   ],
+   "goal": [
+    6,
+    4
+   ],
+   "blocked": [
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     5,
+     3
+    ]
+   ],
+   "expect": {
+    "steps": 10
+   }
+  },
+  "fresh": {
+   "title": {
+    "zh": "新迷宫",
+    "en": "Fresh maze"
+   },
+   "nx": 8,
+   "ny": 6,
+   "start": [
+    0,
+    5
+   ],
+   "goal": [
+    7,
+    0
+   ],
+   "blocked": [
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     3,
+     4
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     4
+    ],
+    [
+     6,
+     3
+    ],
+    [
+     6,
+     2
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "expect": {
+    "steps": 12
+   }
+  },
+  "story": {
+   "title": {
+    "zh": "示意迷宫",
+    "en": "Illustrative maze"
+   },
+   "nx": 16,
+   "ny": 9,
+   "start": [
+    1,
+    4
+   ],
+   "goal": [
+    14,
+    4
+   ],
+   "blocked": [
+    [
+     4,
+     0
+    ],
+    [
+     4,
+     1
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     3
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     6
+    ],
+    [
+     8,
+     2
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     8,
+     5
+    ],
+    [
+     8,
+     6
+    ],
+    [
+     8,
+     7
+    ],
+    [
+     8,
+     8
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     11,
+     2
+    ],
+    [
+     11,
+     3
+    ],
+    [
+     11,
+     4
+    ],
+    [
+     11,
+     5
+    ],
+    [
+     12,
+     7
+    ],
+    [
+     13,
+     7
+    ]
+   ],
+   "expect": {}
+  }
+ },
+ "source": {
+  "chip": {
+   "W": 12,
+   "H": 8
+  },
+  "grid": {
+   "nx": 12,
+   "ny": 8
+  },
+  "track_capacity": 1,
+  "placement": {
+   "A": {
+    "x": 1,
+    "y": 1
+   },
+   "B": {
+    "x": 8,
+    "y": 1
+   },
+   "C": {
+    "x": 1,
+    "y": 5
+   },
+   "D": {
+    "x": 8,
+    "y": 5
+   },
+   "E": {
+    "x": 5,
+    "y": 3
+   },
+   "F": {
+    "x": 6,
+    "y": 3
+   }
+  },
+  "blockages": [
+   {
+    "x": 5,
+    "y": 2,
+    "w": 2,
+    "h": 2
+   }
+  ],
+  "nets": [
+   [
+    "A",
+    "B"
+   ],
+   [
+    "C",
+    "D"
+   ],
+   [
+    "A",
+    "C"
+   ],
+   [
+    "B",
+    "D"
+   ],
+   [
+    "A",
+    "B",
+    "C",
+    "D"
+   ],
+   [
+    "E",
+    "F"
+   ]
+  ],
+  "provenance": "courses/learn_routing/common/tiny_dr.json at yongfu-li/eda-learning@003bcd49e3794e6cfd2680181cdbd347d673ad07 (CC BY 4.0)"
+ }
+}

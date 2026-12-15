@@ -1,0 +1,1155 @@
+{
+  "id": "lee04",
+  "filename": "lee_starter.py",
+  "starter": "\"\"\"Detail Routing Lesson 04 · Lee maze routing · Python practice.\n\nA maze is a dict:\n    {\"nx\": 4, \"ny\": 3, \"start\": [0, 0], \"goal\": [3, 0],\n     \"blocked\": [[1, 0], [1, 1]],          # explicit blocked cells\n     \"rects\": [[5, 2, 2, 2]]}              # optional rectangles x, y, w, h (half-open: x <= gx < x+w)\n\nCells are (x, y) tuples, x to the right, y up, 0 <= x < nx, 0 <= y < ny.\nOne step = move to a left/right/up/down neighbour. Neighbour order: +x, -x, +y, -y.\nlee_maze returns {\"status\": ..., \"path\": [...] or None, \"steps\": int or None, \"expanded\": int}\nwith status one of \"invalid\", \"blocked-endpoint\", \"found\", \"unreachable\".\n\nFill in every TODO, then press \"Test my code\" (or run: python3 check.py).\n\"\"\"\nfrom collections import deque\n\nDIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))\n\n\ndef blocked_set(maze):\n    \"\"\"Given: one explicit obstacle set (listed cells plus half-open rectangles).\"\"\"\n    out = {tuple(c) for c in maze.get(\"blocked\", [])}\n    for x, y, w, h in maze.get(\"rects\", []):\n        for gx in range(x, x + w):\n            for gy in range(y, y + h):\n                out.add((gx, gy))\n    return out\n\n\ndef neighbors4(cell, nx, ny, blocked):\n    \"\"\"Return the free in-bounds neighbours of cell, in the order +x, -x, +y, -y.\"\"\"\n    # TODO 1\n    raise NotImplementedError\n\n\ndef reconstruct_path(parent, goal):\n    \"\"\"parent maps cell -> previous cell (start maps to None). Return [start, ..., goal], or None if goal not in parent.\"\"\"\n    # TODO 2\n    raise NotImplementedError\n\n\ndef lee_maze(maze):\n    \"\"\"BFS from start. Check in this order: invalid input -> blocked endpoint -> start == goal -> search.\n\n    Use a FIFO (collections.deque), mark a cell as discovered when it is QUEUED, stop when the goal is POPPED,\n    and count \"expanded\" = number of cells popped and expanded (the goal itself is not expanded).\n    \"\"\"\n    # TODO 3\n    raise NotImplementedError\n\n\ndef validate_path(maze, path):\n    \"\"\"Return (legal, reason) without searching: start, goal, inside, not blocked, unit 4-neighbour moves.\"\"\"\n    # TODO 4\n    raise NotImplementedError\n\n\ndef report(maze):\n    \"\"\"Return {\"status\", \"steps\", \"path\" (list of [x, y] or None), \"legal\" (validate_path result, or None when no path)}.\"\"\"\n    # TODO 5\n    raise NotImplementedError\n",
+  "reference": "\"\"\"Detail Routing Lesson 04 · Lee maze routing · reference solution (study mode).\n\nSame contract and same neighbour order (+x, -x, +y, -y) as the lesson's JavaScript model.\n\"\"\"\nfrom collections import deque\n\nDIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))\n\n\ndef blocked_set(maze):\n    \"\"\"One explicit obstacle set: listed cells plus half-open rectangles [x, x+w) x [y, y+h).\"\"\"\n    out = {tuple(c) for c in maze.get(\"blocked\", [])}\n    for x, y, w, h in maze.get(\"rects\", []):\n        for gx in range(x, x + w):\n            for gy in range(y, y + h):\n                out.add((gx, gy))\n    return out\n\n\ndef neighbors4(cell, nx, ny, blocked):\n    x, y = cell\n    out = []\n    for dx, dy in DIRS:\n        nb = (x + dx, y + dy)\n        if 0 <= nb[0] < nx and 0 <= nb[1] < ny and nb not in blocked:\n            out.append(nb)\n    return out\n\n\ndef reconstruct_path(parent, goal):\n    if goal not in parent:\n        return None\n    path = []\n    cur = goal\n    while cur is not None:\n        path.append(cur)\n        cur = parent[cur]\n    path.reverse()\n    return path\n\n\ndef _inside(c, nx, ny):\n    return 0 <= c[0] < nx and 0 <= c[1] < ny\n\n\ndef lee_maze(maze):\n    nx, ny = maze[\"nx\"], maze[\"ny\"]\n    start, goal = tuple(maze[\"start\"]), tuple(maze[\"goal\"])\n    if nx <= 0 or ny <= 0 or not _inside(start, nx, ny) or not _inside(goal, nx, ny):\n        return {\"status\": \"invalid\", \"path\": None, \"steps\": None, \"expanded\": 0}\n    blocked = blocked_set(maze)\n    if start in blocked or goal in blocked:\n        return {\"status\": \"blocked-endpoint\", \"path\": None, \"steps\": None, \"expanded\": 0}\n    if start == goal:\n        return {\"status\": \"found\", \"path\": [start], \"steps\": 0, \"expanded\": 0}\n    parent = {start: None}\n    dist = {start: 0}\n    queue = deque([start])\n    expanded = 0\n    while queue:\n        cur = queue.popleft()\n        if cur == goal:\n            path = reconstruct_path(parent, goal)\n            return {\"status\": \"found\", \"path\": path, \"steps\": len(path) - 1, \"expanded\": expanded}\n        expanded += 1\n        for nb in neighbors4(cur, nx, ny, blocked):\n            if nb not in parent:          # mark when queued, not when popped\n                parent[nb] = cur\n                dist[nb] = dist[cur] + 1\n                queue.append(nb)\n    return {\"status\": \"unreachable\", \"path\": None, \"steps\": None, \"expanded\": expanded}\n\n\ndef validate_path(maze, path):\n    \"\"\"Return (legal, reason). Legal = starts at start, ends at goal, unit 4-neighbour moves, stays inside, avoids blocked cells.\"\"\"\n    nx, ny = maze[\"nx\"], maze[\"ny\"]\n    blocked = blocked_set(maze)\n    if not path:\n        return False, \"empty\"\n    cells = [tuple(c) for c in path]\n    if cells[0] != tuple(maze[\"start\"]):\n        return False, \"start\"\n    if cells[-1] != tuple(maze[\"goal\"]):\n        return False, \"goal\"\n    for i, c in enumerate(cells):\n        if not _inside(c, nx, ny):\n            return False, f\"oob at {i}\"\n        if c in blocked:\n            return False, f\"blocked at {i}\"\n        if i and abs(c[0] - cells[i - 1][0]) + abs(c[1] - cells[i - 1][1]) != 1:\n            return False, f\"not adjacent at {i}\"\n    return True, \"ok\"\n\n\ndef report(maze):\n    r = lee_maze(maze)\n    out = {\"status\": r[\"status\"], \"steps\": r[\"steps\"], \"path\": None if r[\"path\"] is None else [list(c) for c in r[\"path\"]]}\n    out[\"legal\"] = None if r[\"path\"] is None else validate_path(maze, r[\"path\"])[0]\n    return out\n",
+  "grader": "\"\"\"Checker for the Detail Routing Lesson 04 (Lee maze routing) Python practice.\n\n  python3 check.py                                      # checks lee_starter.py\n  python3 check.py --module reference/lee_reference.py  # checks the reference\n\nExit code 0 only when every case passes. Expected statuses and step counts in fixtures/cases.json were computed\nby the lesson's JavaScript model (site/js/domain.js). Paths you return are NOT compared with one fixed answer:\nthis checker verifies them itself (legal moves, avoids blockages, ends at the goal) and compares their length\nwith a shortest distance computed here by a different method (repeated relaxation, no queue).\n\"\"\"\nfrom __future__ import annotations\n\nimport argparse\nimport importlib.util\nimport json\nimport sys\nfrom pathlib import Path\n\nHERE = Path(__file__).resolve().parent\n\n\ndef load(path: Path):\n    spec = importlib.util.spec_from_file_location(\"student_lee\", path)\n    mod = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(mod)\n    return mod\n\n\ndef _blocked(m):\n    out = {tuple(c) for c in m.get(\"blocked\", [])}\n    for x, y, w, h in m.get(\"rects\", []):\n        out.update((gx, gy) for gx in range(x, x + w) for gy in range(y, y + h))\n    return out\n\n\ndef oracle_steps(m):\n    \"\"\"Shortest step count by repeated relaxation (independent of any BFS queue). None if no path or bad input.\"\"\"\n    nx, ny = m[\"nx\"], m[\"ny\"]\n    s, g = tuple(m[\"start\"]), tuple(m[\"goal\"])\n    inside = lambda c: 0 <= c[0] < nx and 0 <= c[1] < ny\n    b = _blocked(m)\n    if nx <= 0 or ny <= 0 or not inside(s) or not inside(g) or s in b or g in b:\n        return None\n    inf = float(\"inf\")\n    d = {(x, y): inf for x in range(nx) for y in range(ny) if (x, y) not in b}\n    d[s] = 0\n    changed = True\n    while changed:\n        changed = False\n        for (x, y), v in list(d.items()):\n            for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):\n                if q in d and d[q] + 1 < v:\n                    v = d[q] + 1\n                    d[(x, y)] = v\n                    changed = True\n    return None if d[g] == inf else int(d[g])\n\n\ndef path_ok(m, path):\n    \"\"\"(legal, reason) for a returned path, checked here independently.\"\"\"\n    if path is None:\n        return False, \"no path\"\n    try:\n        cells = [(int(c[0]), int(c[1])) for c in path]\n    except Exception:  # noqa: BLE001\n        return False, \"path is not a list of (x, y) pairs\"\n    if not cells:\n        return False, \"empty path\"\n    b = _blocked(m)\n    if cells[0] != tuple(m[\"start\"]):\n        return False, \"does not start at start\"\n    if cells[-1] != tuple(m[\"goal\"]):\n        return False, \"does not end at goal\"\n    for i, c in enumerate(cells):\n        if not (0 <= c[0] < m[\"nx\"] and 0 <= c[1] < m[\"ny\"]):\n            return False, f\"cell {i} {c} is outside the grid\"\n        if c in b:\n            return False, f\"cell {i} {c} is blocked\"\n        if i and abs(c[0] - cells[i - 1][0]) + abs(c[1] - cells[i - 1][1]) != 1:\n            return False, f\"step {i - 1}->{i} is not a single 4-neighbour move\"\n    return True, \"ok\"\n\n\ndef tup(c):\n    return None if c is None else (int(c[0]), int(c[1]))\n\n\ndef run_case(mod, case, data):\n    fn, exp = case[\"fn\"], case.get(\"expect\")\n    m = data[\"mazes\"][case[\"maze\"]]\n    try:\n        if fn == \"neighbors4\":\n            got = [list(map(int, c)) for c in mod.neighbors4(tuple(case[\"cell\"]), m[\"nx\"], m[\"ny\"], _blocked(m))]\n            return got == exp, (\"ok\" if got == exp else f\"got {got}, expected {exp} (order +x, -x, +y, -y)\")\n        if fn == \"reconstruct_path\":\n            parent = {tup(c): tup(p) for c, p in case[\"parent\"]}\n            r = mod.reconstruct_path(parent, tup(case[\"goal\"]))\n            got = None if r is None else [list(map(int, c)) for c in r]\n            return got == exp, (\"ok\" if got == exp else f\"got {got}, expected {exp}\")\n        if fn == \"lee_maze\":\n            r = mod.lee_maze(m)\n            st = r.get(\"status\")\n            if st != exp[\"status\"]:\n                return False, f\"status {st!r}, expected {exp['status']!r}\"\n            if st == \"found\":\n                legal, why = path_ok(m, r.get(\"path\"))\n                if not legal:\n                    return False, f\"returned path is illegal: {why}\"\n                steps = len(r[\"path\"]) - 1\n                best = oracle_steps(m)\n                if steps != best:\n                    return False, f\"path has {steps} steps, shortest is {best}\"\n                if r.get(\"steps\") != steps:\n                    return False, f\"'steps' is {r.get('steps')}, but the path has {steps} steps\"\n            elif r.get(\"path\") is not None:\n                return False, f\"status {st!r} must come with path None (no fallback path)\"\n            if case.get(\"checkExpanded\") and r.get(\"expanded\") != exp[\"expanded\"]:\n                return False, f\"expanded {r.get('expanded')}, expected {exp['expanded']} (every reachable cell once)\"\n            return True, \"ok\"\n        if fn == \"validate_path\":\n            r = mod.validate_path(m, [tuple(c) for c in case[\"path\"]])\n            got = bool(r[0] if isinstance(r, (tuple, list)) else r)\n            return got == exp, (\"ok\" if got == exp else f\"said legal={got}, expected {exp}\")\n        if fn == \"report\":\n            r = mod.report(m)\n            got = {\"status\": r.get(\"status\"), \"steps\": r.get(\"steps\"), \"legal\": r.get(\"legal\")}\n            if got != exp:\n                return False, f\"got {got}, expected {exp}\"\n            if exp[\"status\"] == \"found\":\n                legal, why = path_ok(m, r.get(\"path\"))\n                if not legal:\n                    return False, f\"report path is illegal: {why}\"\n            return True, \"ok\"\n        return False, f\"unknown function {fn}\"\n    except NotImplementedError:\n        return False, \"not implemented yet\"\n    except Exception as e:  # noqa: BLE001\n        return False, f\"{type(e).__name__}: {e}\"\n\n\ndef main(argv=None):\n    ap = argparse.ArgumentParser()\n    ap.add_argument(\"--module\", default=str(HERE / \"lee_starter.py\"))\n    args = ap.parse_args(argv)\n    mod = load(Path(args.module))\n    data = json.loads((HERE / \"fixtures/cases.json\").read_text(encoding=\"utf-8\"))\n    ok_all = True\n    for case in data[\"cases\"]:\n        ok, info = run_case(mod, case, data)\n        ok_all &= ok\n        tag = \"PASS\" if ok else (\"TODO\" if info == \"not implemented yet\" else \"FAIL\")\n        print(f\"{tag}  {case['name']}\" + (\"\" if ok else f\"  ({info})\"))\n    print(\"All tests passed.\" if ok_all else \"Some tests did not pass.\")\n    return 0 if ok_all else 1\n\n\nif __name__ == \"__main__\":\n    sys.exit(main())\n",
+  "fixtures": {
+    "mazes": {
+      "tiny": {
+        "nx": 4,
+        "ny": 3,
+        "start": [
+          0,
+          0
+        ],
+        "goal": [
+          3,
+          0
+        ],
+        "blocked": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "rects": []
+      },
+      "open5": {
+        "nx": 5,
+        "ny": 5,
+        "start": [
+          0,
+          0
+        ],
+        "goal": [
+          4,
+          4
+        ],
+        "blocked": [],
+        "rects": []
+      },
+      "wallGap": {
+        "nx": 5,
+        "ny": 5,
+        "start": [
+          0,
+          2
+        ],
+        "goal": [
+          4,
+          2
+        ],
+        "blocked": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "rects": []
+      },
+      "srcStraight": {
+        "nx": 12,
+        "ny": 8,
+        "start": [
+          4,
+          1
+        ],
+        "goal": [
+          7,
+          1
+        ],
+        "blocked": [],
+        "rects": [
+          [
+            5,
+            2,
+            2,
+            2
+          ]
+        ]
+      },
+      "srcDetour": {
+        "nx": 12,
+        "ny": 8,
+        "start": [
+          4,
+          2
+        ],
+        "goal": [
+          7,
+          2
+        ],
+        "blocked": [],
+        "rects": [
+          [
+            5,
+            2,
+            2,
+            2
+          ]
+        ]
+      },
+      "unreachable": {
+        "nx": 3,
+        "ny": 3,
+        "start": [
+          0,
+          1
+        ],
+        "goal": [
+          2,
+          1
+        ],
+        "blocked": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "rects": []
+      },
+      "same": {
+        "nx": 3,
+        "ny": 3,
+        "start": [
+          1,
+          1
+        ],
+        "goal": [
+          1,
+          1
+        ],
+        "blocked": [],
+        "rects": []
+      },
+      "sameBlocked": {
+        "nx": 3,
+        "ny": 3,
+        "start": [
+          1,
+          1
+        ],
+        "goal": [
+          1,
+          1
+        ],
+        "blocked": [
+          [
+            1,
+            1
+          ]
+        ],
+        "rects": []
+      },
+      "twoWays": {
+        "nx": 5,
+        "ny": 3,
+        "start": [
+          0,
+          1
+        ],
+        "goal": [
+          4,
+          1
+        ],
+        "blocked": [
+          [
+            2,
+            1
+          ]
+        ],
+        "rects": []
+      },
+      "sourceEF": {
+        "nx": 12,
+        "ny": 8,
+        "start": [
+          4,
+          3
+        ],
+        "goal": [
+          7,
+          3
+        ],
+        "blocked": [],
+        "rects": [
+          [
+            5,
+            2,
+            2,
+            2
+          ]
+        ]
+      },
+      "repair": {
+        "nx": 6,
+        "ny": 4,
+        "start": [
+          0,
+          1
+        ],
+        "goal": [
+          5,
+          1
+        ],
+        "blocked": [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "rects": []
+      },
+      "layerQ": {
+        "nx": 6,
+        "ny": 5,
+        "start": [
+          1,
+          2
+        ],
+        "goal": [
+          5,
+          2
+        ],
+        "blocked": [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "rects": []
+      },
+      "transfer": {
+        "nx": 7,
+        "ny": 5,
+        "start": [
+          0,
+          0
+        ],
+        "goal": [
+          6,
+          4
+        ],
+        "blocked": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            5,
+            3
+          ]
+        ],
+        "rects": []
+      },
+      "fresh": {
+        "nx": 8,
+        "ny": 6,
+        "start": [
+          0,
+          5
+        ],
+        "goal": [
+          7,
+          0
+        ],
+        "blocked": [
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            3
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "rects": []
+      },
+      "invalidGoal": {
+        "nx": 3,
+        "ny": 3,
+        "start": [
+          0,
+          0
+        ],
+        "goal": [
+          3,
+          0
+        ],
+        "blocked": [],
+        "rects": []
+      },
+      "emptyGrid": {
+        "nx": 0,
+        "ny": 3,
+        "start": [
+          0,
+          0
+        ],
+        "goal": [
+          0,
+          0
+        ],
+        "blocked": [],
+        "rects": []
+      }
+    },
+    "cases": [
+      {
+        "name": "neighbors4 · tiny [0,0]",
+        "fn": "neighbors4",
+        "maze": "tiny",
+        "expect": [
+          [
+            0,
+            1
+          ]
+        ],
+        "cell": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "neighbors4 · tiny [2,1]",
+        "fn": "neighbors4",
+        "maze": "tiny",
+        "expect": [
+          [
+            3,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "cell": [
+          2,
+          1
+        ]
+      },
+      {
+        "name": "neighbors4 · open5 [2,2]",
+        "fn": "neighbors4",
+        "maze": "open5",
+        "expect": [
+          [
+            3,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "cell": [
+          2,
+          2
+        ]
+      },
+      {
+        "name": "neighbors4 · open5 [4,4]",
+        "fn": "neighbors4",
+        "maze": "open5",
+        "expect": [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "cell": [
+          4,
+          4
+        ]
+      },
+      {
+        "name": "neighbors4 · srcDetour [4,2]",
+        "fn": "neighbors4",
+        "maze": "srcDetour",
+        "expect": [
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "cell": [
+          4,
+          2
+        ]
+      },
+      {
+        "name": "reconstruct_path · tiny parents",
+        "fn": "reconstruct_path",
+        "maze": "tiny",
+        "expect": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "parent": [
+          [
+            [
+              0,
+              0
+            ],
+            null
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              3,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        ],
+        "goal": [
+          3,
+          0
+        ]
+      },
+      {
+        "name": "reconstruct_path · goal never reached",
+        "fn": "reconstruct_path",
+        "maze": "tiny",
+        "expect": null,
+        "parent": [
+          [
+            [
+              0,
+              0
+            ],
+            null
+          ],
+          [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "goal": [
+          3,
+          0
+        ]
+      },
+      {
+        "name": "reconstruct_path · start = goal",
+        "fn": "reconstruct_path",
+        "maze": "same",
+        "expect": [
+          [
+            1,
+            1
+          ]
+        ],
+        "parent": [
+          [
+            [
+              1,
+              1
+            ],
+            null
+          ]
+        ],
+        "goal": [
+          1,
+          1
+        ]
+      },
+      {
+        "name": "lee_maze · tiny",
+        "fn": "lee_maze",
+        "maze": "tiny",
+        "expect": {
+          "status": "found",
+          "steps": 7,
+          "expanded": 9
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "lee_maze · open5",
+        "fn": "lee_maze",
+        "maze": "open5",
+        "expect": {
+          "status": "found",
+          "steps": 8,
+          "expanded": 24
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "lee_maze · wallGap",
+        "fn": "lee_maze",
+        "maze": "wallGap",
+        "expect": {
+          "status": "found",
+          "steps": 8,
+          "expanded": 16
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "lee_maze · srcStraight",
+        "fn": "lee_maze",
+        "maze": "srcStraight",
+        "expect": {
+          "status": "found",
+          "steps": 3,
+          "expanded": 11
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "lee_maze · srcDetour",
+        "fn": "lee_maze",
+        "maze": "srcDetour",
+        "expect": {
+          "status": "found",
+          "steps": 5,
+          "expanded": 41
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "lee_maze · unreachable",
+        "fn": "lee_maze",
+        "maze": "unreachable",
+        "expect": {
+          "status": "unreachable",
+          "steps": null,
+          "expanded": 3
+        },
+        "checkExpanded": true
+      },
+      {
+        "name": "lee_maze · same",
+        "fn": "lee_maze",
+        "maze": "same",
+        "expect": {
+          "status": "found",
+          "steps": 0,
+          "expanded": 0
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "lee_maze · sameBlocked",
+        "fn": "lee_maze",
+        "maze": "sameBlocked",
+        "expect": {
+          "status": "blocked-endpoint",
+          "steps": null,
+          "expanded": 0
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "lee_maze · twoWays",
+        "fn": "lee_maze",
+        "maze": "twoWays",
+        "expect": {
+          "status": "found",
+          "steps": 6,
+          "expanded": 13
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "lee_maze · sourceEF",
+        "fn": "lee_maze",
+        "maze": "sourceEF",
+        "expect": {
+          "status": "found",
+          "steps": 5,
+          "expanded": 42
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "lee_maze · repair",
+        "fn": "lee_maze",
+        "maze": "repair",
+        "expect": {
+          "status": "unreachable",
+          "steps": null,
+          "expanded": 12
+        },
+        "checkExpanded": true
+      },
+      {
+        "name": "lee_maze · layerQ",
+        "fn": "lee_maze",
+        "maze": "layerQ",
+        "expect": {
+          "status": "found",
+          "steps": 8,
+          "expanded": 26
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "lee_maze · transfer",
+        "fn": "lee_maze",
+        "maze": "transfer",
+        "expect": {
+          "status": "found",
+          "steps": 10,
+          "expanded": 14
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "lee_maze · fresh",
+        "fn": "lee_maze",
+        "maze": "fresh",
+        "expect": {
+          "status": "found",
+          "steps": 12,
+          "expanded": 34
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "lee_maze · invalidGoal",
+        "fn": "lee_maze",
+        "maze": "invalidGoal",
+        "expect": {
+          "status": "invalid",
+          "steps": null,
+          "expanded": 0
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "lee_maze · emptyGrid",
+        "fn": "lee_maze",
+        "maze": "emptyGrid",
+        "expect": {
+          "status": "invalid",
+          "steps": null,
+          "expanded": 0
+        },
+        "checkExpanded": false
+      },
+      {
+        "name": "validate_path · tiny shortest",
+        "fn": "validate_path",
+        "maze": "tiny",
+        "expect": true,
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "validate_path · through a wall",
+        "fn": "validate_path",
+        "maze": "wallGap",
+        "expect": false,
+        "path": [
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      {
+        "name": "validate_path · diagonal step",
+        "fn": "validate_path",
+        "maze": "open5",
+        "expect": false,
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "name": "validate_path · jump",
+        "fn": "validate_path",
+        "maze": "tiny",
+        "expect": false,
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "validate_path · wrong start",
+        "fn": "validate_path",
+        "maze": "tiny",
+        "expect": false,
+        "path": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "validate_path · legal but long",
+        "fn": "validate_path",
+        "maze": "twoWays",
+        "expect": true,
+        "path": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "validate_path · outside the grid",
+        "fn": "validate_path",
+        "maze": "open5",
+        "expect": false,
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            -1,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "name": "report · tiny",
+        "fn": "report",
+        "maze": "tiny",
+        "expect": {
+          "status": "found",
+          "steps": 7,
+          "legal": true
+        }
+      },
+      {
+        "name": "report · sameBlocked",
+        "fn": "report",
+        "maze": "sameBlocked",
+        "expect": {
+          "status": "blocked-endpoint",
+          "steps": null,
+          "legal": null
+        }
+      },
+      {
+        "name": "report · unreachable",
+        "fn": "report",
+        "maze": "unreachable",
+        "expect": {
+          "status": "unreachable",
+          "steps": null,
+          "legal": null
+        }
+      },
+      {
+        "name": "report · sourceEF",
+        "fn": "report",
+        "maze": "sourceEF",
+        "expect": {
+          "status": "found",
+          "steps": 5,
+          "legal": true
+        }
+      }
+    ]
+  },
+  "runner": "import json, types\nfrom pathlib import Path\nimport grader\n\ndef _viz(mod, data):\n    \"\"\"What the learner's lee_maze returned on a few mazes; the page draws and checks these paths independently.\"\"\"\n    out = {}\n    for mid in ('tiny', 'srcDetour', 'twoWays', 'unreachable', 'sameBlocked', 'transfer'):\n        m = data['mazes'][mid]\n        try:\n            r = mod.lee_maze(m)\n            path = r.get('path')\n            out[mid] = {'status': r.get('status'), 'path': None if path is None else [[int(c[0]), int(c[1])] for c in path][:2000]}\n        except NotImplementedError:\n            out[mid] = {'error': 'not implemented yet'}\n        except Exception as e:\n            out[mid] = {'error': f'{type(e).__name__}: {e}'}\n    return out\n\ndef execute(source, mode):\n    mod = types.ModuleType('__main__' if mode == 'run' else 'student_solution')\n    mod.__file__ = 'lee_starter.py'\n    try:\n        exec(compile(source, 'lee_starter.py', 'exec'), mod.__dict__)\n    except SystemExit as e:\n        if mode != 'run' or e.code not in (None, 0):\n            raise\n    if mode == 'run':\n        return json.dumps({'kind': 'run'})\n    data = json.loads(Path('fixtures/cases.json').read_text())\n    rows = []\n    for case in data['cases']:\n        passed, info = grader.run_case(mod, case, data)\n        status = 'pass' if passed else 'incomplete' if info == 'not implemented yet' else 'fail'\n        rows.append({'name': case['name'], 'status': status, 'detail': info})\n    return json.dumps({'kind': 'tests', 'rows': rows, 'viz': _viz(mod, data)})\n",
+  "sample": "# Breadth-first search on a 4 x 3 grid by hand: watch the distances grow one layer at a time.\nfrom collections import deque\nnx, ny = 4, 3\nstart, goal = (0, 0), (3, 0)\nblocked = {(1, 0), (1, 1)}\ndist = {start: 0}\nqueue = deque([start])\nwhile queue:\n    x, y = queue.popleft()\n    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n        nb = (x + dx, y + dy)\n        if 0 <= nb[0] < nx and 0 <= nb[1] < ny and nb not in blocked and nb not in dist:\n            dist[nb] = dist[(x, y)] + 1\n            queue.append(nb)\nfor y in reversed(range(ny)):\n    print(\" \".join(\"##\" if (x, y) in blocked else f\"{dist.get((x, y), '..'):>2}\" for x in range(nx)))\nprint(\"steps to goal:\", dist[goal])\nassert dist[goal] == 7\n"
+}

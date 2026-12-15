@@ -1,0 +1,10 @@
+build/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+render-tmp/
+*.part.mp4
+.cache/
+*.mux.mp4
+scripts/_smoke.mjs

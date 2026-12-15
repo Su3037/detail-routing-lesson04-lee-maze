@@ -1,0 +1,46 @@
+WEBVTT
+
+a01
+00:00:00.000 --> 00:00:13.222
+The source example · Advanced: examples, counterexamples and limits
+
+a02
+00:00:13.222 --> 00:00:26.289
+The source example · The 'detour' is a straight line
+
+a03
+00:00:26.289 --> 00:00:37.933
+The source example · A real detour
+
+a04
+00:00:37.933 --> 00:00:50.333
+Length and ties · Manhattan is only a bound
+
+a05
+00:00:50.333 --> 00:01:04.178
+Length and ties · More than one shortest path
+
+a06
+00:01:04.178 --> 00:01:19.467
+Implementation traps · Marking on pop?
+
+a07
+00:01:19.467 --> 00:01:35.644
+Implementation traps · A stack instead of a queue
+
+a08
+00:01:35.644 --> 00:01:51.933
+Endpoints and failure · Start equals goal
+
+a09
+00:01:51.933 --> 00:02:07.889
+Endpoints and failure · No path means no path
+
+a10
+00:02:07.889 --> 00:02:27.867
+Limits · What it cannot tell you
+
+a11
+00:02:27.867 --> 00:02:46.322
+Limits · Summary
+

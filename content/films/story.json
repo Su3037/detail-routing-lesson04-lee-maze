@@ -1,0 +1,407 @@
+{
+ "id": "story",
+ "kind": "music",
+ "music": "wenever",
+ "title": {
+  "zh": "科普 · 迷宫里的波",
+  "en": "Popular science · A wave in the maze"
+ },
+ "chapters": {
+  "00": {
+   "zh": "走线",
+   "en": "Wires"
+  },
+  "01": {
+   "zh": "一 · 迷宫",
+   "en": "I · The maze"
+  },
+  "02": {
+   "zh": "二 · 波",
+   "en": "II · The wave"
+  },
+  "03": {
+   "zh": "三 · 排队",
+   "en": "III · The queue"
+  },
+  "04": {
+   "zh": "四 · 边界",
+   "en": "IV · Edge cases"
+  },
+  "05": {
+   "zh": "五 · 在芯片上",
+   "en": "V · On a chip"
+  }
+ },
+ "cues": [
+  {
+   "id": "s01",
+   "scene": "s_wires",
+   "chapter": "00",
+   "layout": "wide",
+   "title": {
+    "zh": "走线",
+    "en": "Wires"
+   },
+   "lines": [
+    {
+     "zh": "芯片上，成千上万根导线要连到各自的引脚。",
+     "en": "On a chip, many thousands of wires must reach their pins.",
+     "hold": 3.5
+    },
+    {
+     "zh": "每根线都沿着格子走，不能撞上障碍。",
+     "en": "Each wire follows the grid and must not hit a blockage.",
+     "hold": 3.5
+    }
+   ],
+   "at": 0.0
+  },
+  {
+   "id": "s02",
+   "scene": "s_wires",
+   "chapter": "00",
+   "layout": "wide",
+   "title": {
+    "zh": "最短的路",
+    "en": "The shortest way"
+   },
+   "lines": [
+    {
+     "zh": "怎样找到最短的那一条？",
+     "en": "How do we find the shortest one?",
+     "hold": 3
+    }
+   ],
+   "at": 10.75
+  },
+  {
+   "id": "s03",
+   "scene": "s_maze",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "一个迷宫",
+    "en": "A maze"
+   },
+   "lines": [
+    {
+     "zh": "一个迷宫：起点、终点，中间几堵墙。",
+     "en": "A maze: a start, a goal, and walls between.",
+     "hold": 3
+    },
+    {
+     "zh": "凭眼睛找，很容易绕远。",
+     "en": "By eye, it is easy to take the long way.",
+     "hold": 3
+    },
+    {
+     "zh": "能不能让答案自己长出来？",
+     "en": "Can the answer grow by itself?",
+     "hold": 3
+    }
+   ],
+   "at": 17.41
+  },
+  {
+   "id": "s04",
+   "scene": "s_title",
+   "chapter": "01",
+   "layout": "title",
+   "title": {
+    "zh": "Lee 迷宫布线",
+    "en": "Lee maze routing"
+   },
+   "lines": [
+    {
+     "zh": "",
+     "en": "",
+     "hold": 6.0
+    }
+   ],
+   "at": 32.03
+  },
+  {
+   "id": "s05",
+   "scene": "s_ripple",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "一圈一圈",
+    "en": "Ring by ring"
+   },
+   "lines": [
+    {
+     "zh": "像往水里丢一颗石子。",
+     "en": "Like a stone dropped into water.",
+     "hold": 2.5
+    },
+    {
+     "zh": "波从起点一圈圈散开。",
+     "en": "A wave spreads out from the start.",
+     "hold": 2.5
+    }
+   ],
+   "at": 40.6
+  },
+  {
+   "id": "s06",
+   "scene": "s_ripple2",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "每圈多一步",
+    "en": "One more step"
+   },
+   "lines": [
+    {
+     "zh": "每一圈，都多走一步。",
+     "en": "Each ring is one more step.",
+     "hold": 3
+    }
+   ],
+   "at": 49.06
+  },
+  {
+   "id": "s07",
+   "scene": "s_labels",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "格子上的数",
+    "en": "Numbers on cells"
+   },
+   "lines": [
+    {
+     "zh": "格子上的数，是走到这里最少要几步。",
+     "en": "The number on a cell is the fewest steps to reach it.",
+     "hold": 4
+    },
+    {
+     "zh": "墙挡住的地方，波就绕过去。",
+     "en": "Where a wall stands, the wave goes around.",
+     "hold": 3
+    },
+    {
+     "zh": "",
+     "en": "",
+     "hold": 0.5
+    }
+   ],
+   "at": 53.3
+  },
+  {
+   "id": "s08",
+   "scene": "s_rule",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "先到为准",
+    "en": "First arrival wins"
+   },
+   "lines": [
+    {
+     "zh": "先到的，就是最短的。",
+     "en": "The first arrival is the shortest.",
+     "hold": 3
+    }
+   ],
+   "at": 63.15
+  },
+  {
+   "id": "s09",
+   "scene": "s_queue",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "排队",
+    "en": "The queue"
+   },
+   "lines": [
+    {
+     "zh": "排队：先进来的先处理。",
+     "en": "A queue: first in, first out.",
+     "hold": 2.5
+    },
+    {
+     "zh": "处理过的格子，不再回头。",
+     "en": "A cell once handled is never revisited.",
+     "hold": 3
+    },
+    {
+     "zh": "每个格子只进队一次。",
+     "en": "Every cell joins the queue once.",
+     "hold": 3
+    }
+   ],
+   "at": 68.2
+  },
+  {
+   "id": "s10",
+   "scene": "s_reach",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "碰到终点",
+    "en": "Touching the goal"
+   },
+   "lines": [
+    {
+     "zh": "波碰到了终点。",
+     "en": "The wave reaches the goal.",
+     "hold": 2.5
+    },
+    {
+     "zh": "沿着来路，一格一格往回找。",
+     "en": "Follow the way back, cell by cell.",
+     "hold": 3
+    },
+    {
+     "zh": "这就是最短的走线。",
+     "en": "That is the shortest route.",
+     "hold": 3.5
+    }
+   ],
+   "at": 80.16
+  },
+  {
+   "id": "s11",
+   "scene": "s_hold",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "一步也省不了",
+    "en": "Not one step less"
+   },
+   "lines": [
+    {
+     "zh": "29 步，一步也省不了。",
+     "en": "29 steps, not one less.",
+     "hold": 3
+    }
+   ],
+   "at": 97.19
+  },
+  {
+   "id": "s12",
+   "scene": "s_noway",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "没有路",
+    "en": "No way through"
+   },
+   "lines": [
+    {
+     "zh": "如果终点被围死了呢？",
+     "en": "What if the goal is walled in?",
+     "hold": 3.5
+    },
+    {
+     "zh": "波散尽了，也没碰到它。",
+     "en": "The wave dies out without touching it.",
+     "hold": 4.5
+    },
+    {
+     "zh": "没有路，也是一个答案。",
+     "en": "No path is an answer too.",
+     "hold": 3.5
+    }
+   ],
+   "at": 102.5
+  },
+  {
+   "id": "s13",
+   "scene": "s_ties",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "不止一条",
+    "en": "More than one"
+   },
+   "lines": [
+    {
+     "zh": "有时最短路不止一条。",
+     "en": "Sometimes there is more than one shortest route.",
+     "hold": 4
+    },
+    {
+     "zh": "长度一样，哪条都对。",
+     "en": "Same length: either one is right.",
+     "hold": 4
+    },
+    {
+     "zh": "",
+     "en": "",
+     "hold": 0.5
+    }
+   ],
+   "at": 119.27
+  },
+  {
+   "id": "s14",
+   "scene": "s_chip",
+   "chapter": "05",
+   "layout": "wide",
+   "title": {
+    "zh": "在真实芯片上",
+    "en": "On a real chip"
+   },
+   "lines": [
+    {
+     "zh": "真实芯片有很多层、很多线网。",
+     "en": "A real chip has many layers and many nets.",
+     "hold": 2.5
+    },
+    {
+     "zh": "还要看拥塞、拐弯和通孔。",
+     "en": "Congestion, bends and vias matter too.",
+     "hold": 3.5
+    },
+    {
+     "zh": "最短，不等于最好。",
+     "en": "Shortest is not always best.",
+     "hold": 3.5
+    },
+    {
+     "zh": "那需要代价和 A*，是下一课。",
+     "en": "That needs costs and A*: the next lesson.",
+     "hold": 3.5
+    },
+    {
+     "zh": "可一切从这道波开始。",
+     "en": "But it all starts with this wave.",
+     "hold": 4
+    },
+    {
+     "zh": "一层一层，找到出路。",
+     "en": "Layer by layer, it finds the way.",
+     "hold": 4
+    }
+   ],
+   "at": 134.16
+  },
+  {
+   "id": "s15",
+   "scene": "s_end",
+   "chapter": "05",
+   "layout": "title",
+   "title": {
+    "zh": "去实验台",
+    "en": "To the lab"
+   },
+   "lines": [
+    {
+     "zh": "去实验台，亲手砌一堵墙试试。",
+     "en": "Go to the lab and build a wall yourself.",
+     "hold": 3.5
+    },
+    {
+     "zh": "音乐：We Never (Remix)（若如初见）· Hi Noise / 秋成",
+     "en": "Music: We Never (Remix) · Hi Noise / Qiucheng",
+     "hold": 4
+    }
+   ],
+   "at": 170.6
+  }
+ ]
+}

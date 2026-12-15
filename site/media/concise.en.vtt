@@ -1,0 +1,106 @@
+WEBVTT
+
+k01-1
+00:00:00.600 --> 00:00:12.067
+This lesson: find the shortest way for a wire across a routing grid with blockages. That is Lee maze routing, which is breadth-first search, BFS.
+
+k01-2
+00:00:12.067 --> 00:00:20.644
+In detailed routing a wire moves along grid cells and may not pass through a blockage; we want the route with the fewest steps.
+
+k02-1
+00:00:21.444 --> 00:00:31.689
+Cut the routing area into cells. Every free cell is a vertex, and one step between two side-by-side free cells costs 1.
+
+k02-2
+00:00:31.689 --> 00:00:41.156
+Input: the grid size, a start, a goal and the blocked cells. Output: a shortest path, or a clear report that there is none.
+
+k02-3
+00:00:41.156 --> 00:00:47.511
+No diagonal moves, no passing through blockages, and no wrapping around from one edge to the other.
+
+k03-1
+00:00:48.311 --> 00:00:57.000
+Lee's idea is a ripple: first mark the cells one step away, then those two steps away, growing layer by layer.
+
+k03-2
+00:00:57.000 --> 00:01:03.578
+The number a cell receives the first time it is reached is its fewest steps from the start.
+
+k03-3
+00:01:03.578 --> 00:01:13.156
+On an open 5 by 5 grid, corner to corner takes 8 steps. There are many shortest routes; which one we get depends only on the order we check neighbours.
+
+k04-1
+00:01:13.956 --> 00:01:21.644
+We need three things: a first-in first-out queue, a discovered set, and a parent table.
+
+k04-2
+00:01:21.644 --> 00:01:28.667
+Take the cell at the front of the queue and look at its four neighbours in the order right, left, up, down.
+
+k04-3
+00:01:28.667 --> 00:01:38.467
+Skip a neighbour that is outside, blocked, or already discovered; otherwise record its distance plus 1, set its parent to the current cell, and add it to the back.
+
+k05-1
+00:01:39.267 --> 00:01:47.400
+A 4 by 3 example: the start is bottom left, the goal bottom right, and a wall two cells high stands between.
+
+k05-2
+00:01:47.400 --> 00:01:56.089
+The distances grow layer by layer: 0, 1, 2. The wall blocks the two lower rows, so the wave must go around through the top row.
+
+k05-3
+00:01:56.089 --> 00:02:04.156
+The goal leaves the queue with distance 7. Follow the parents back from the goal to the start, reverse the list, and that is the path.
+
+k06-1
+00:02:04.956 --> 00:02:14.978
+Why is the first label the shortest? The queue only ever holds distances d and d plus 1, so cells leave it in order of distance.
+
+k06-2
+00:02:14.978 --> 00:02:25.333
+When a cell is first discovered, the cell before it is already at its shortest distance, so this one is too; later encounters are skipped.
+
+k06-3
+00:02:25.333 --> 00:02:34.133
+Each cell joins the queue at most once, each visit checks four neighbours, and the grid is finite, so the search always ends.
+
+k07-1
+00:02:34.933 --> 00:02:39.956
+Now a wall that leaves only one gap, at the top.
+
+k07-2
+00:02:39.956 --> 00:02:46.556
+The Manhattan distance is only 4, yet the shortest route takes 8 steps: the wave must reach the gap first.
+
+k07-3
+00:02:46.556 --> 00:02:56.244
+If a full column of wall cuts off the goal, the queue runs empty and the result is no path. That is a correct answer, not a crash.
+
+k08-1
+00:02:57.044 --> 00:03:08.067
+Each cell is queued at most once and checks four neighbours: time O(V plus E), which on a grid is O(nx times ny), with O(V) extra space.
+
+k08-2
+00:03:08.067 --> 00:03:15.733
+That assumes taking the front of the queue and checking a blockage are constant time, and the path is rebuilt once at the end.
+
+k08-3
+00:03:15.733 --> 00:03:24.533
+Copying the whole path into every queue entry, or deleting from the front of an array each time, breaks that bound.
+
+k09-1
+00:03:25.333 --> 00:03:30.911
+One: BFS grows layer by layer, and the first arrival is the fewest steps.
+
+k09-2
+00:03:30.911 --> 00:03:37.044
+Two: mark a cell discovered when it is queued; the parent table rebuilds the path at the end.
+
+k09-3
+00:03:37.044 --> 00:03:45.178
+Three: check bounds and blockages before testing whether start equals goal, and report no path honestly.
+

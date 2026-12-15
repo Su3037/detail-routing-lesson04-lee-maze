@@ -1,0 +1,98 @@
+WEBVTT
+
+a01-1
+00:00:00.600 --> 00:00:07.400
+The concise film gave the algorithm. This one asks: where does it go wrong, and where does it stop?
+
+a01-2
+00:00:07.400 --> 00:00:12.422
+Each section answers with a small example that breaks a shortcut.
+
+a02-1
+00:00:13.222 --> 00:00:18.800
+The source says (4,1) to (7,1) detours around blockage (5,2,2,2).
+
+a02-2
+00:00:18.800 --> 00:00:25.489
+But the blockage covers only rows y = 2 and 3: row y = 1 is free, three straight steps.
+
+a03-1
+00:00:26.289 --> 00:00:31.867
+Put both ends on y = 2: (4,2) to (7,2), and the straight line is blocked.
+
+a03-2
+00:00:31.867 --> 00:00:37.133
+The shortest route goes underneath: five steps. Going over the top takes seven.
+
+a04-1
+00:00:37.933 --> 00:00:44.622
+The Manhattan distance |dx| + |dy| is only a lower bound, reached for sure only without blockages.
+
+a04-2
+00:00:44.622 --> 00:00:49.533
+The wall turns 4 into 8. BFS does not guess; it measures layer by layer.
+
+a05-1
+00:00:50.333 --> 00:00:55.022
+Around the middle cell, over or under, both take 6 steps.
+
+a05-2
+00:00:55.022 --> 00:01:03.378
+Which one is chosen depends on the neighbour order. Grading checks legality and length, not which route.
+
+a06-1
+00:01:04.178 --> 00:01:11.200
+If a cell is marked only when it leaves the queue, it can join the queue several times.
+
+a06-2
+00:01:11.200 --> 00:01:18.667
+The length may still be right, but the queue does more work. Mark on enqueue: each cell joins once.
+
+a07-1
+00:01:19.467 --> 00:01:26.489
+Swap first-in first-out for last-in first-out and you get depth-first search: it still reaches the goal.
+
+a07-2
+00:01:26.489 --> 00:01:34.844
+But its route need not be shortest. Without the layer order, the first arrival is no longer the fewest steps.
+
+a08-1
+00:01:35.644 --> 00:01:41.889
+Start equals goal: if that cell is free, the path is the single cell, 0 steps.
+
+a08-2
+00:01:41.889 --> 00:01:51.133
+If it is blocked, report a blocked endpoint. The source takes the shortcut before checking, and calls it a success.
+
+a09-1
+00:01:51.933 --> 00:01:57.844
+A full wall cuts off the goal: the queue runs empty and the result is no path.
+
+a09-2
+00:01:57.844 --> 00:02:07.089
+The source's wrapper then joins start and goal directly, through the wall. This lesson keeps the failure and draws no fake route.
+
+a10-1
+00:02:07.889 --> 00:02:15.022
+Lee counts steps on cells only: no metal layers, vias, bends, congestion or timing.
+
+a10-2
+00:02:15.022 --> 00:02:21.822
+A full track is not a blockage unless you put it in the blocked set.
+
+a10-3
+00:02:21.822 --> 00:02:27.067
+Costs need Dijkstra or A*: that is the next lesson.
+
+a11-1
+00:02:27.867 --> 00:02:33.556
+Validate, then search; mark on enqueue; rebuild the path from parents.
+
+a11-2
+00:02:33.556 --> 00:02:39.244
+Invalid input, blocked endpoint, no path: three different reports.
+
+a11-3
+00:02:39.244 --> 00:02:43.822
+The lab below can pick up from any frame.
+

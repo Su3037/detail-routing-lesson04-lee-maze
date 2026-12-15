@@ -1,0 +1,172 @@
+{
+ "id": "lab",
+ "kind": "voice",
+ "title": {
+  "zh": "实验演示 · Lee 迷宫实验台",
+  "en": "Lab walkthrough · The Lee maze lab"
+ },
+ "chapters": {
+  "01": {
+   "zh": "实验台",
+   "en": "The lab"
+  },
+  "02": {
+   "zh": "单步搜索",
+   "en": "Stepping the search"
+  },
+  "03": {
+   "zh": "改迷宫",
+   "en": "Editing the maze"
+  },
+  "04": {
+   "zh": "影片与练习",
+   "en": "Films and practice"
+  }
+ },
+ "cues": [
+  {
+   "id": "w01",
+   "chapter": "01",
+   "title": {
+    "zh": "打开实验台",
+    "en": "Open the lab"
+   },
+   "lines": [
+    {
+     "zh": "这是实验台。左边是网格：带斜纹的是障碍，金色方块是起点，青色方块是终点。右边是队列、伪代码和距离表。",
+     "en": "This is the lab. On the left is the grid: hatched cells are blocked, the gold square is the start and the teal square is the goal. On the right are the queue, the pseudocode and the distance table.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w02",
+   "chapter": "02",
+   "title": {
+    "zh": "单步",
+    "en": "One step"
+   },
+   "lines": [
+    {
+     "zh": "按“单步”，每次只做一个操作：取出队首，或检查一个邻居。对应的伪代码行会亮起，并说明为什么跳过或入队。",
+     "en": "Press Step: each press does one operation, either taking the front of the queue or checking one neighbour. The matching pseudocode line lights up and says why it was skipped or queued.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w03",
+   "chapter": "02",
+   "title": {
+    "zh": "走完一层",
+    "en": "One layer"
+   },
+   "lines": [
+    {
+     "zh": "按“走完一层”，整层波前一起长出来。空心框是已入队、还没展开的格；实心的是已经展开过的格。",
+     "en": "Press One layer and a whole wavefront appears. Outlined cells are queued but not yet expanded; filled cells have been expanded.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w04",
+   "chapter": "02",
+   "title": {
+    "zh": "运行到底",
+    "en": "Run to the end"
+   },
+   "lines": [
+    {
+     "zh": "运行到底：终点出队，沿父格箭头倒着画出路径。步数、已发现和已展开的格数写在右上角。",
+     "en": "Run to the end: the goal leaves the queue and the path is traced back along the parent arrows. The step count and the discovered and expanded counts are shown at the top right.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w05",
+   "chapter": "03",
+   "title": {
+    "zh": "放一个障碍",
+    "en": "Place a blockage"
+   },
+   "lines": [
+    {
+     "zh": "点一个格子就能放上或移走障碍。改动以后旧的搜索会作废，下面会说明路径长度怎样变了、为什么变。",
+     "en": "Click a cell to add or remove a blockage. After an edit the old search is discarded, and the note below says how the path length changed and why.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w06",
+   "chapter": "03",
+   "title": {
+    "zh": "移动端点",
+    "en": "Move an endpoint"
+   },
+   "lines": [
+    {
+     "zh": "拖动起点或终点，也可以用键盘或直接输入坐标。把终点围死，结果就是“没有路”。",
+     "en": "Drag the start or the goal, or use the keyboard or type coordinates. Wall the goal in and the result is no path.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w07",
+   "chapter": "03",
+   "title": {
+    "zh": "前后对比",
+    "en": "Before and after"
+   },
+   "lines": [
+    {
+     "zh": "先按“存快照”，再改一处，就能并排比较：同一个比例，标出改了哪一格，长度差多少。",
+     "en": "Press Snapshot, make one change, and compare side by side: the same scale, the changed cell marked, and the difference in length.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w08",
+   "chapter": "04",
+   "title": {
+    "zh": "从影片接过来",
+    "en": "Taking over a frame"
+   },
+   "lines": [
+    {
+     "zh": "在影片里暂停任意一帧，点“在实验台中打开此帧”：那一帧的网格、队列和搜索进度原样搬进来，还能一键回到影片。",
+     "en": "Pause any frame in a film and press Open this frame in the lab: that frame's grid, queue and search progress come over exactly, and one click returns you to the film.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  },
+  {
+   "id": "w09",
+   "chapter": "04",
+   "title": {
+    "zh": "挑战与 Python",
+    "en": "Challenges and Python"
+   },
+   "lines": [
+    {
+     "zh": "最后是挑战和在线 Python：你的函数返回的路径会画在下面的网格上，逐步检查是否合法、是否最短。",
+     "en": "Finally, the challenges and online Python: the path your function returns is drawn on the grid below and checked step by step for legality and length.",
+     "hold": 4
+    }
+   ],
+   "scene": "walk"
+  }
+ ]
+}

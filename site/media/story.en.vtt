@@ -1,0 +1,130 @@
+WEBVTT
+
+s01-1
+00:00:00.400 --> 00:00:05.644
+On a chip, many thousands of wires must reach their pins.
+
+s01-2
+00:00:05.644 --> 00:00:10.222
+Each wire follows the grid and must not hit a blockage.
+
+s02-1
+00:00:11.050 --> 00:00:14.294
+How do we find the shortest one?
+
+s03-1
+00:00:17.710 --> 00:00:22.288
+A maze: a start, a goal, and walls between.
+
+s03-2
+00:00:22.288 --> 00:00:25.532
+By eye, it is easy to take the long way.
+
+s03-3
+00:00:25.532 --> 00:00:28.999
+Can the answer grow by itself?
+
+s05-1
+00:00:40.900 --> 00:00:43.922
+Like a stone dropped into water.
+
+s05-2
+00:00:43.922 --> 00:00:46.944
+A wave spreads out from the start.
+
+s06-1
+00:00:49.360 --> 00:00:52.382
+Each ring is one more step.
+
+s07-1
+00:00:53.600 --> 00:00:58.178
+The number on a cell is the fewest steps to reach it.
+
+s07-2
+00:00:58.178 --> 00:01:01.867
+Where a wall stands, the wave goes around.
+
+s08-1
+00:01:03.450 --> 00:01:06.472
+The first arrival is the shortest.
+
+s09-1
+00:01:08.500 --> 00:01:11.744
+A queue: first in, first out.
+
+s09-2
+00:01:11.744 --> 00:01:15.211
+A cell once handled is never revisited.
+
+s09-3
+00:01:15.211 --> 00:01:18.233
+Every cell joins the queue once.
+
+s10-1
+00:01:20.460 --> 00:01:22.960
+The wave reaches the goal.
+
+s10-2
+00:01:22.960 --> 00:01:26.649
+Follow the way back, cell by cell.
+
+s10-3
+00:01:26.649 --> 00:01:30.149
+That is the shortest route.
+
+s11-1
+00:01:37.490 --> 00:01:40.512
+29 steps, not one less.
+
+s12-1
+00:01:42.800 --> 00:01:46.300
+What if the goal is walled in?
+
+s12-2
+00:01:46.300 --> 00:01:50.800
+The wave dies out without touching it.
+
+s12-3
+00:01:50.800 --> 00:01:54.300
+No path is an answer too.
+
+s13-1
+00:01:59.570 --> 00:02:03.570
+Sometimes there is more than one shortest route.
+
+s13-2
+00:02:03.570 --> 00:02:07.570
+Same length: either one is right.
+
+s14-1
+00:02:14.460 --> 00:02:18.371
+A real chip has many layers and many nets.
+
+s14-2
+00:02:18.371 --> 00:02:21.871
+Congestion, bends and vias matter too.
+
+s14-3
+00:02:21.871 --> 00:02:25.371
+Shortest is not always best.
+
+s14-4
+00:02:25.371 --> 00:02:29.060
+That needs costs and A*: the next lesson.
+
+s14-5
+00:02:29.060 --> 00:02:33.060
+But it all starts with this wave.
+
+s14-6
+00:02:33.060 --> 00:02:37.060
+Layer by layer, it finds the way.
+
+s15-1
+00:02:50.900 --> 00:02:54.811
+Go to the lab and build a wall yourself.
+
+s15-2
+00:02:54.811 --> 00:03:00.611
+Music: We Never (Remix) · Hi Noise / Qiucheng
+

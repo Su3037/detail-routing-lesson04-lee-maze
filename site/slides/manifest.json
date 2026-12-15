@@ -1,0 +1,126 @@
+{
+ "zh": [
+  {
+   "img": "slides/zh/slide-01.jpg",
+   "title": "Lee 迷宫布线",
+   "notes": "这一课讲 Lee 迷宫布线：在有障碍的网格上，从一个引脚到另一个引脚，怎样找到步数最少的走线，以及为什么它一定最少。"
+  },
+  {
+   "img": "slides/zh/slide-02.jpg",
+   "title": "为什么需要迷宫布线",
+   "notes": "全局布线之后，每根线要落实到网格轨道上。已经占用的地方就是障碍。我们要问：绕开所有障碍，最少要走几格？Lee 在 1961 年给出了波前扩展的方法。"
+  },
+  {
+   "img": "slides/zh/slide-03.jpg",
+   "title": "模型：网格、障碍、一步",
+   "notes": "模型只有三样东西：格、障碍、一步。障碍只有一个明确的集合。邻居顺序只决定平局时选哪条，不影响长度。"
+  },
+  {
+   "img": "slides/zh/slide-04.jpg",
+   "title": "波前：一层一层",
+   "notes": "波前像水波：距离 0、1、2……一层一层扩开。先进先出的队列保证一层走完才轮到下一层。"
+  },
+  {
+   "img": "slides/zh/slide-05.jpg",
+   "title": "伪代码",
+   "notes": "先校验输入和端点，再处理起点等于终点。入队时就标记，终点出队时停，沿父格倒着走回去。队列空了就是没有路。"
+  },
+  {
+   "img": "slides/zh/slide-06.jpg",
+   "title": "完整例子：4 × 3",
+   "notes": "小例子里，波从起点往上绕过两格障碍，终点出队时距离是七。沿父格回溯就得到七步的路径。"
+  },
+  {
+   "img": "slides/zh/slide-07.jpg",
+   "title": "为什么对，为什么会停",
+   "notes": "队列里的距离只有两种值，所以格子按距离从小到大出队。第一次发现一个格时，它的距离就已经是最短。每格只入队一次，所以一定会结束。"
+  },
+  {
+   "img": "slides/zh/slide-08.jpg",
+   "title": "代价：O(V + E)",
+   "notes": "每格最多处理一次，每次查四个邻居，所以是 V 加 E。前提是取队首和查障碍都是常数时间，而且队列里只存格子，不存整条路径。"
+  },
+  {
+   "img": "slides/zh/slide-09.jpg",
+   "title": "四种结果",
+   "notes": "一个函数要分清四种结果。被挡住的同一点不是零步成功；没有路时也不能用两点直连充数。"
+  },
+  {
+   "img": "slides/zh/slide-10.jpg",
+   "title": "更正源码的例子",
+   "notes": "原例子说 (4,1) 到 (7,1) 要绕行，其实那一行是空的，直走三步。真正要绕的是 (4,2) 到 (7,2)，五步。"
+  },
+  {
+   "img": "slides/zh/slide-11.jpg",
+   "title": "原始代码的问题",
+   "notes": "审读原代码发现几处问题。最危险的是失败后画两点直连：它穿过障碍，看上去像一条线，其实什么也没布通。"
+  },
+  {
+   "img": "slides/zh/slide-12.jpg",
+   "title": "局限与练习",
+   "notes": "Lee 只在单层、单位代价的网格上数步数。要考虑拐弯、通孔和拥塞，就需要带代价的搜索。最后到实验台、挑战和 Python 练习里自己动手。"
+  }
+ ],
+ "en": [
+  {
+   "img": "slides/en/slide-01.jpg",
+   "title": "Lee maze routing",
+   "notes": "This lesson is about Lee maze routing: on a grid with blockages, how to find the route with the fewest steps from one pin to another, and why it really is the fewest."
+  },
+  {
+   "img": "slides/en/slide-02.jpg",
+   "title": "Why maze routing",
+   "notes": "After global routing each wire must be placed on grid tracks. Whatever is already taken is a blockage. We ask: going around all of them, how few cells must the wire cross? Lee answered with wavefront expansion in 1961."
+  },
+  {
+   "img": "slides/en/slide-03.jpg",
+   "title": "Model: grid, blockages, one step",
+   "notes": "The model has three things: cells, blockages, and steps. There is exactly one explicit obstacle set. The neighbour order only decides which tied route is chosen, never the length."
+  },
+  {
+   "img": "slides/en/slide-04.jpg",
+   "title": "The wavefront: layer by layer",
+   "notes": "The wavefront spreads like a ripple: distance 0, 1, 2 and so on. A first-in-first-out queue makes sure one layer finishes before the next begins."
+  },
+  {
+   "img": "slides/en/slide-05.jpg",
+   "title": "Pseudocode",
+   "notes": "Validate the input and the endpoints first, then handle start equal to goal. Mark a cell when it is queued, stop when the goal is popped, and walk the parents back. An empty queue means no path."
+  },
+  {
+   "img": "slides/en/slide-06.jpg",
+   "title": "A full example: 4 × 3",
+   "notes": "In the small example the wave climbs around the two blocked cells; the goal leaves the queue at distance seven. Tracing the parents gives the seven-step path."
+  },
+  {
+   "img": "slides/en/slide-07.jpg",
+   "title": "Why it is right and why it stops",
+   "notes": "The queue only ever holds two distance values, so cells leave in increasing distance. When a cell is first discovered its distance is already the shortest. Each cell is queued at most once, so the search ends."
+  },
+  {
+   "img": "slides/en/slide-08.jpg",
+   "title": "Cost: O(V + E)",
+   "notes": "Each cell is handled at most once with four neighbour checks, so the cost is V plus E. That assumes constant-time dequeue and blockage lookup, and a queue that stores cells, not whole paths."
+  },
+  {
+   "img": "slides/en/slide-09.jpg",
+   "title": "Four outcomes",
+   "notes": "One function must tell four outcomes apart. A blocked start-equals-goal is not a zero-step success, and when there is no path we must not draw a straight line instead."
+  },
+  {
+   "img": "slides/en/slide-10.jpg",
+   "title": "Correcting the source example",
+   "notes": "The original example says (4,1) to (7,1) needs a detour, but that row is free: three straight steps. The real detour is (4,2) to (7,2), five steps."
+  },
+  {
+   "img": "slides/en/slide-11.jpg",
+   "title": "Problems in the original code",
+   "notes": "Reading the original code turned up several issues. The most dangerous is the straight-line fallback on failure: it crosses the blockage and looks like a wire, but nothing was routed."
+  },
+  {
+   "img": "slides/en/slide-12.jpg",
+   "title": "Limits and practice",
+   "notes": "Lee counts steps on a single-layer, unit-cost grid. Bends, vias and congestion need a search with costs. Finally, try it yourself in the lab, the challenges and the Python practice."
+  }
+ ]
+}

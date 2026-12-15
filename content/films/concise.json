@@ -1,0 +1,291 @@
+{
+ "id": "concise",
+ "kind": "voice",
+ "title": {
+  "zh": "精讲 · Lee 迷宫布线与 BFS",
+  "en": "Concise · Lee maze routing and BFS"
+ },
+ "chapters": {
+  "01": {
+   "zh": "问题",
+   "en": "The problem"
+  },
+  "02": {
+   "zh": "波前",
+   "en": "The wavefront"
+  },
+  "03": {
+   "zh": "算法",
+   "en": "The algorithm"
+  },
+  "04": {
+   "zh": "完整例子",
+   "en": "A full example"
+  },
+  "05": {
+   "zh": "为什么对",
+   "en": "Why it works"
+  },
+  "06": {
+   "zh": "代价与小结",
+   "en": "Cost and summary"
+  }
+ },
+ "cues": [
+  {
+   "id": "k01",
+   "scene": "k_title",
+   "chapter": "01",
+   "layout": "title",
+   "title": {
+    "zh": "开场",
+    "en": "Opening"
+   },
+   "lines": [
+    {
+     "zh": "这一讲：在有障碍的布线网格上，为一条线找最短的走法。这就是 Lee 迷宫布线，也就是广度优先搜索，BFS。",
+     "en": "This lesson: find the shortest way for a wire across a routing grid with blockages. That is Lee maze routing, which is breadth-first search, BFS.",
+     "hold": 3
+    },
+    {
+     "zh": "详细布线时，线只能沿格子走，不能穿过障碍；我们要的是步数最少的那条路。",
+     "en": "In detailed routing a wire moves along grid cells and may not pass through a blockage; we want the route with the fewest steps.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k02",
+   "scene": "k_contract",
+   "chapter": "01",
+   "layout": "board",
+   "title": {
+    "zh": "输入与输出",
+    "en": "Input and output"
+   },
+   "lines": [
+    {
+     "zh": "把布线区域切成格子。每个空格是一个顶点，上下左右相邻的两个空格之间走一步，代价都是 1。",
+     "en": "Cut the routing area into cells. Every free cell is a vertex, and one step between two side-by-side free cells costs 1.",
+     "hold": 3,
+     "speak_zh": "把布线区域切成格子。每个空格是一个顶点，上下左右相邻的两个空格之间走一步，代价都是一。"
+    },
+    {
+     "zh": "输入：网格大小、起点、终点和障碍格。输出：一条最短路径，或者明确地报告没有路。",
+     "en": "Input: the grid size, a start, a goal and the blocked cells. Output: a shortest path, or a clear report that there is none.",
+     "hold": 3
+    },
+    {
+     "zh": "不能斜着走，不能穿过障碍，也不能从一边绕到另一边。",
+     "en": "No diagonal moves, no passing through blockages, and no wrapping around from one edge to the other.",
+     "hold": 2.5
+    }
+   ]
+  },
+  {
+   "id": "k03",
+   "scene": "k_wave",
+   "chapter": "02",
+   "layout": "board",
+   "title": {
+    "zh": "一层一层",
+    "en": "Layer by layer"
+   },
+   "lines": [
+    {
+     "zh": "Lee 的想法像水波：先标出一步能到的格子，再标两步能到的，一层一层往外扩。",
+     "en": "Lee's idea is a ripple: first mark the cells one step away, then those two steps away, growing layer by layer.",
+     "hold": 3
+    },
+    {
+     "zh": "每个格子第一次被标上的数字，就是它离起点的最少步数。",
+     "en": "The number a cell receives the first time it is reached is its fewest steps from the start.",
+     "hold": 3
+    },
+    {
+     "zh": "在 5 乘 5 的空网格里，角到角要 8 步；最短路有很多条，挑哪一条只取决于检查邻居的顺序。",
+     "en": "On an open 5 by 5 grid, corner to corner takes 8 steps. There are many shortest routes; which one we get depends only on the order we check neighbours.",
+     "hold": 3,
+     "speak_zh": "在五乘五的空网格里，角到角要八步；最短路有很多条，挑哪一条只取决于检查邻居的顺序。",
+     "speak_en": "On an open five by five grid, corner to corner takes eight steps. There are many shortest routes; which one we get depends only on the order we check neighbours."
+    }
+   ]
+  },
+  {
+   "id": "k04",
+   "scene": "k_struct",
+   "chapter": "03",
+   "layout": "board",
+   "title": {
+    "zh": "队列、已发现、父格",
+    "en": "Queue, discovered, parent"
+   },
+   "lines": [
+    {
+     "zh": "实现要三样东西：一个先进先出的队列，一张已发现表，一张父格表。",
+     "en": "We need three things: a first-in first-out queue, a discovered set, and a parent table.",
+     "hold": 3
+    },
+    {
+     "zh": "从队首取出一个格，按右、左、上、下的顺序看它的四个邻居。",
+     "en": "Take the cell at the front of the queue and look at its four neighbours in the order right, left, up, down.",
+     "hold": 3
+    },
+    {
+     "zh": "出界的、是障碍的、已经发现过的，跳过；否则记下距离加 1、父格是当前格，放到队尾。",
+     "en": "Skip a neighbour that is outside, blocked, or already discovered; otherwise record its distance plus 1, set its parent to the current cell, and add it to the back.",
+     "hold": 3,
+     "speak_zh": "出界的、是障碍的、已经发现过的，跳过；否则记下距离加一、父格是当前格，放到队尾。",
+     "speak_en": "Skip a neighbour that is outside, blocked, or already discovered. Otherwise record its distance plus one, set its parent to the current cell, and add it to the back."
+    }
+   ]
+  },
+  {
+   "id": "k05",
+   "scene": "k_worked",
+   "chapter": "04",
+   "layout": "board",
+   "title": {
+    "zh": "4 × 3 的小例子",
+    "en": "A 4 × 3 example"
+   },
+   "lines": [
+    {
+     "zh": "看一个 4 乘 3 的小例子：起点在左下，终点在右下，中间有一堵两格高的墙。",
+     "en": "A 4 by 3 example: the start is bottom left, the goal bottom right, and a wall two cells high stands between.",
+     "hold": 3,
+     "speak_zh": "看一个四乘三的小例子：起点在左下，终点在右下，中间有一堵两格高的墙。",
+     "speak_en": "A four by three example: the start is bottom left, the goal bottom right, and a wall two cells high stands between."
+    },
+    {
+     "zh": "距离一层层长出来：0、1、2。墙挡住了下面两行，波只能从最上面一行绕过去。",
+     "en": "The distances grow layer by layer: 0, 1, 2. The wall blocks the two lower rows, so the wave must go around through the top row.",
+     "hold": 3,
+     "speak_zh": "距离一层层长出来：零、一、二。墙挡住了下面两行，波只能从最上面一行绕过去。",
+     "speak_en": "The distances grow layer by layer: zero, one, two. The wall blocks the two lower rows, so the wave must go around through the top row."
+    },
+    {
+     "zh": "终点出队时距离是 7。沿父格从终点倒着走回起点，再倒过来，就是路径。",
+     "en": "The goal leaves the queue with distance 7. Follow the parents back from the goal to the start, reverse the list, and that is the path.",
+     "hold": 3,
+     "speak_zh": "终点出队时距离是七。沿父格从终点倒着走回起点，再倒过来，就是路径。",
+     "speak_en": "The goal leaves the queue with distance seven. Follow the parents back from the goal to the start, reverse the list, and that is the path."
+    }
+   ]
+  },
+  {
+   "id": "k06",
+   "scene": "k_proof",
+   "chapter": "05",
+   "layout": "board",
+   "title": {
+    "zh": "为什么是最短",
+    "en": "Why it is shortest"
+   },
+   "lines": [
+    {
+     "zh": "为什么第一次标上的就是最短？队列里的距离只会是 d 或 d 加 1，所以格子按距离从小到大出队。",
+     "en": "Why is the first label the shortest? The queue only ever holds distances d and d plus 1, so cells leave it in order of distance.",
+     "hold": 3,
+     "speak_zh": "为什么第一次标上的就是最短？队列里的距离只会是 d 或 d 加一，所以格子按距离从小到大出队。",
+     "speak_en": "Why is the first label the shortest? The queue only ever holds distances d and d plus one, so cells leave it in order of distance."
+    },
+    {
+     "zh": "一个格第一次被发现时，它的前一格已经是最短的，所以它也是最短；以后再碰到它，直接跳过。",
+     "en": "When a cell is first discovered, the cell before it is already at its shortest distance, so this one is too; later encounters are skipped.",
+     "hold": 3
+    },
+    {
+     "zh": "每个格最多入队一次，每次看四个邻居，网格又是有限的，所以搜索一定会结束。",
+     "en": "Each cell joins the queue at most once, each visit checks four neighbours, and the grid is finite, so the search always ends.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k07",
+   "scene": "k_wall",
+   "chapter": "05",
+   "layout": "board",
+   "title": {
+    "zh": "墙与缺口",
+    "en": "A wall with a gap"
+   },
+   "lines": [
+    {
+     "zh": "再看一堵墙：它只在最上面留了一个缺口。",
+     "en": "Now a wall that leaves only one gap, at the top.",
+     "hold": 2.5
+    },
+    {
+     "zh": "曼哈顿距离只有 4，最短路却要 8 步：波必须先绕到缺口。",
+     "en": "The Manhattan distance is only 4, yet the shortest route takes 8 steps: the wave must reach the gap first.",
+     "hold": 3,
+     "speak_zh": "曼哈顿距离只有四，最短路却要八步：波必须先绕到缺口。",
+     "speak_en": "The Manhattan distance is only four, yet the shortest route takes eight steps: the wave must reach the gap first."
+    },
+    {
+     "zh": "如果终点被整列墙隔开，队列会被取空，结果是没有路。这是正确的答案，不是程序出错。",
+     "en": "If a full column of wall cuts off the goal, the queue runs empty and the result is no path. That is a correct answer, not a crash.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k08",
+   "scene": "k_cost",
+   "chapter": "06",
+   "layout": "board",
+   "title": {
+    "zh": "代价",
+    "en": "Cost"
+   },
+   "lines": [
+    {
+     "zh": "每个格最多入队一次，每次检查四个邻居：时间是 O(V 加 E)，在网格上就是 O(nx 乘 ny)；额外空间是 O(V)。",
+     "en": "Each cell is queued at most once and checks four neighbours: time O(V plus E), which on a grid is O(nx times ny), with O(V) extra space.",
+     "hold": 3,
+     "speak_zh": "每个格最多入队一次，每次检查四个邻居：时间是 O，V 加 E，在网格上就是 O，nx 乘 ny；额外空间是 O，V。",
+     "speak_en": "Each cell is queued at most once and checks four neighbours: time big O of V plus E, which on a grid is big O of nx times ny, with big O of V extra space."
+    },
+    {
+     "zh": "前提是：取队首和查障碍都是常数时间，路径只在最后重建一次。",
+     "en": "That assumes taking the front of the queue and checking a blockage are constant time, and the path is rebuilt once at the end.",
+     "hold": 3
+    },
+    {
+     "zh": "如果每个队列项都拷一份整条路径，或者每次从数组头部删除，就达不到这个界。",
+     "en": "Copying the whole path into every queue entry, or deleting from the front of an array each time, breaks that bound.",
+     "hold": 3
+    }
+   ]
+  },
+  {
+   "id": "k09",
+   "scene": "k_summary",
+   "chapter": "06",
+   "layout": "summary",
+   "title": {
+    "zh": "小结",
+    "en": "Summary"
+   },
+   "lines": [
+    {
+     "zh": "第一，BFS 一层层扩，第一次到达就是最少步数。",
+     "en": "One: BFS grows layer by layer, and the first arrival is the fewest steps.",
+     "hold": 2.5
+    },
+    {
+     "zh": "第二，入队时就标记已发现；父格表在最后重建路径。",
+     "en": "Two: mark a cell discovered when it is queued; the parent table rebuilds the path at the end.",
+     "hold": 3
+    },
+    {
+     "zh": "第三，先查越界和障碍，再判断起点是否就是终点；没有路，就如实报告。",
+     "en": "Three: check bounds and blockages before testing whether start equals goal, and report no path honestly.",
+     "hold": 3
+    }
+   ]
+  }
+ ]
+}

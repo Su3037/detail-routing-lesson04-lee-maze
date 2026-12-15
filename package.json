@@ -1,0 +1,29 @@
+{
+  "name": "detail-routing-lesson04-lee-maze",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Detail Routing Lesson 04 · Lee maze routing (BFS on a four-neighbour grid): shared grid model and board, four deterministic code-drawn films (zh + en), interactive lab with checkpoints and Try it panel, challenges, slides, browser Python.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.mjs && python3 -m pytest -q tests/",
+    "test:browser": "node tests/browser.mjs",
+    "stills": "node scripts/render.mjs --stills",
+    "films": "node scripts/build-films.mjs",
+    "walk": "node scripts/record-walk.mjs",
+    "film": "node scripts/render.mjs --full",
+    "serve": "node scripts/serve.mjs 8800 /detail-routing-lesson04-lee-maze/",
+    "voice": "python3 scripts/voice/render-voice.py --lang zh && python3 scripts/voice/render-voice.py --lang en && python3 scripts/voice/asr_check.py",
+    "test:browser-python": "node tests/browser-python.mjs",
+    "pycases": "node tools/py_cases.mjs && python3 scripts/build-python-lab.py && python3 scripts/build-python-zip.py",
+    "check:frames": "node scripts/check-frames.mjs"
+  },
+  "devDependencies": {
+    "fast-check": "3.23.2",
+    "playwright": "1.63.0"
+  }
+}
