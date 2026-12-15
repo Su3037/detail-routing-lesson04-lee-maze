@@ -1,0 +1,119 @@
+{
+ "output": "site/media/advanced.en.mp4",
+ "lang": "en",
+ "start": 0,
+ "end": 166.322,
+ "fps": 30,
+ "frames": 4990,
+ "width": 1920,
+ "height": 1080,
+ "crf": 20,
+ "codec": "h264",
+ "pixFmt": "yuv420p",
+ "durationProbe": 166.333333,
+ "film": "advanced",
+ "clockId": "advanced.en",
+ "clockKind": "reading",
+ "clockDuration": 166.322,
+ "clockSha256": "9f0c06df523e31ef65e29cf6a4ced2a10976cf25c303ed94a4e8a55304e6cf65",
+ "audio": {
+  "film": "advanced",
+  "lang": "en",
+  "duration": 166.322,
+  "audio": "score",
+  "wavSha256": "20259b0e3da92713eebcdec6399079fb4822c9e458dbaf818ecc57aff6cae16e"
+ },
+ "timeOfFrame": "start + frameIndex / fps",
+ "cueFrames": [
+  {
+   "id": "a01",
+   "firstFrame": 0,
+   "lastFrame": 396
+  },
+  {
+   "id": "a02",
+   "firstFrame": 397,
+   "lastFrame": 788
+  },
+  {
+   "id": "a03",
+   "firstFrame": 789,
+   "lastFrame": 1137
+  },
+  {
+   "id": "a04",
+   "firstFrame": 1138,
+   "lastFrame": 1509
+  },
+  {
+   "id": "a05",
+   "firstFrame": 1510,
+   "lastFrame": 1925
+  },
+  {
+   "id": "a06",
+   "firstFrame": 1926,
+   "lastFrame": 2384
+  },
+  {
+   "id": "a07",
+   "firstFrame": 2385,
+   "lastFrame": 2869
+  },
+  {
+   "id": "a08",
+   "firstFrame": 2870,
+   "lastFrame": 3357
+  },
+  {
+   "id": "a09",
+   "firstFrame": 3358,
+   "lastFrame": 3836
+  },
+  {
+   "id": "a10",
+   "firstFrame": 3837,
+   "lastFrame": 4436
+  },
+  {
+   "id": "a11",
+   "firstFrame": 4437,
+   "lastFrame": 4989
+  }
+ ],
+ "sources": {
+  "site/css/film.css": "272b0ffad88e08b5f481435b46073d4ea2e05be7cd9f8ccb41cbda6aa68dc174",
+  "site/css/fonts.css": "4f54c21456413d07b1e91ab4218985dc58c6b8c838ea3003bbbbc77c444344a3",
+  "site/data/films/advanced.clock.en.json": "9f0c06df523e31ef65e29cf6a4ced2a10976cf25c303ed94a4e8a55304e6cf65",
+  "site/data/films/advanced.json": "c026e9cc0c461d06e3cbf19d9e1b674cfcd5de0d01ec942db85ebcacb8dd7d0d",
+  "site/data/fixtures.json": "95481dee8f1b2ff7a13cd9066e337dbb4b3ac7139b4e958dabafa2c9f2836b67",
+  "site/fonts/JetBrainsMono-Bold.woff2": "86e566b15127937b617328552565d491eb0427036dfc7e557a9b398309a0cd35",
+  "site/fonts/JetBrainsMono-Regular.woff2": "1b6a099e49917e9783aa6136e2f4f78c5b1e0c25a13faa93abee8284f4224e81",
+  "site/fonts/Newsreader-Italic.woff2": "67a84221c778de1498d6f3a6b0571980eb4dc29ba2d2a4d9081d407d2dc52b54",
+  "site/fonts/Newsreader-Medium.woff2": "cb3e9eb516fb93bb07a3ba8a27dc5c179183f56b09db8fd23c994c37096e4fea",
+  "site/fonts/Newsreader-Regular.woff2": "f98f7cfa2d428a88201d6bbee007a68c2ee42e982bf89c3ede8533c6789a862c",
+  "site/fonts/NotoSans-Italic.woff2": "96376f91cd1875cc4722ecfdfcbd06127e128cfe50d49840cee79a7ba932c399",
+  "site/fonts/NotoSans-Regular.woff2": "83c706bdf9a1c16c1af27eeada9776e7ff7215560f1dd36f5842c1b4359ad983",
+  "site/fonts/NotoSans-SemiBold.woff2": "cba9a79f5952d0805e8d8b7a0143197ab33f23979e5e0156c0c2826142914f99",
+  "site/fonts/NotoSansSC-Bold.woff2": "64999c26617be6db6b3eb2e30a9345f01113a78fb0cc31ee6f1f27641398c7dd",
+  "site/fonts/NotoSansSC-Regular.woff2": "939ab603ad6b6affadf493ff68a646f24267f9419532d79663d917ba092a8c29",
+  "site/fonts/NotoSerifSC-Regular.woff2": "9c1d4d6f8567f3dd4e46a3b75fa45f5f8dde2e2c52ae85163ab8572cc2e8a287",
+  "site/fonts/NotoSerifSC-SemiBold.woff2": "b7882342b065808d04123f0d3bfa87cf5b023dffd6ce021c6c48778ee3874d15",
+  "site/js/board.js": "94141dad7512eae5ecc062f858aee1e52c0df627017670a986d2991aadc093fe",
+  "site/js/domain.js": "c2404de005d4f9af96086e24c6479d810cd146e79d713eba4c7a7b7e511b6534",
+  "site/js/scene.js": "2c8a63eabe7ba3064dd27a9e206aba0307320c3cfe023b9be31e3fdd91441e38",
+  "site/js/timeline.js": "dcf2f3bedbc84cba25d88706aa7f70840e14cc2e2704a6a9beb7eb2eab9d1fbe",
+  "site/render.html": "63af18578f8129adc0a0a009a2070f0185c349b01d015fce468ad85e461152af"
+ },
+ "environment": {
+  "node": "v22.23.5",
+  "playwright": "1.63.0",
+  "chromium": "158.0.8127.88",
+  "ffmpeg": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "platform": "linux-x64"
+ },
+ "mp4Sha256": "b998ed9d83e17c361a5bbb04fe158fce336fe6107250b125d37182167f620bfe",
+ "bytes": 12369982,
+ "wallSeconds": 508,
+ "pageErrors": []
+}

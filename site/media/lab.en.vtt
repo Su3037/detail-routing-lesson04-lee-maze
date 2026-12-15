@@ -1,38 +1,38 @@
 WEBVTT
 
 w01-1
-00:00:00.600 --> 00:00:12.511
+00:00:00.600 --> 00:00:13.250
 This is the lab. On the left is the grid: hatched cells are blocked, the gold square is the start and the teal square is the goal. On the right are the queue, the pseudocode and the distance table.
 
 w02-1
-00:00:13.311 --> 00:00:25.444
+00:00:14.050 --> 00:00:25.800
 Press Step: each press does one operation, either taking the front of the queue or checking one neighbour. The matching pseudocode line lights up and says why it was skipped or queued.
 
 w03-1
-00:00:26.244 --> 00:00:37.044
+00:00:26.600 --> 00:00:35.650
 Press One layer and a whole wavefront appears. Outlined cells are queued but not yet expanded; filled cells have been expanded.
 
 w04-1
-00:00:37.844 --> 00:00:48.178
+00:00:36.450 --> 00:00:47.100
 Run to the end: the goal leaves the queue and the path is traced back along the parent arrows. The step count and the discovered and expanded counts are shown at the top right.
 
 w05-1
-00:00:48.978 --> 00:01:00.000
+00:00:47.900 --> 00:00:57.050
 Click a cell to add or remove a blockage. After an edit the old search is discarded, and the note below says how the path length changed and why.
 
 w06-1
-00:01:00.800 --> 00:01:10.044
+00:00:57.850 --> 00:01:05.600
 Drag the start or the goal, or use the keyboard or type coordinates. Wall the goal in and the result is no path.
 
 w07-1
-00:01:10.844 --> 00:01:20.533
+00:01:06.400 --> 00:01:15.350
 Press Snapshot, make one change, and compare side by side: the same scale, the changed cell marked, and the difference in length.
 
 w08-1
-00:01:21.333 --> 00:01:33.911
+00:01:16.150 --> 00:01:26.500
 Pause any frame in a film and press Open this frame in the lab: that frame's grid, queue and search progress come over exactly, and one click returns you to the film.
 
 w09-1
-00:01:34.711 --> 00:01:45.511
+00:01:27.300 --> 00:01:36.350
 Finally, the challenges and online Python: the path your function returns is drawn on the grid below and checked step by step for legality and length.
 

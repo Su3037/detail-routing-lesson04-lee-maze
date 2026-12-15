@@ -1,0 +1,212 @@
+{
+ "concise-k01-1-en": {
+  "text": "This lesson: find the shortest way for a wire across a routing grid with blockages. That is Lee maze routing, which is breadth-first search, BFS.",
+  "sha256": "c963125d98c294aa64db2ca0e4f937cb6ad64e7f9dc7a3fb6c32dba237e0ed52",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k01-2-en": {
+  "text": "In detailed routing a wire moves along grid cells and may not pass through a blockage; we want the route with the fewest steps.",
+  "sha256": "d5860e79341556f83ec6935fa66d61283599b49f08e4622b0d3e9abeb94e962f",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k02-1-en": {
+  "text": "Cut the routing area into cells. Every free cell is a vertex, and one step between two side-by-side free cells costs 1.",
+  "sha256": "9e3689218f2751a133e0ee5217b644f6d78fb92c06463f76cdb0addcf5db7b21",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k02-2-en": {
+  "text": "Input: the grid size, a start, a goal and the blocked cells. Output: a shortest path, or a clear report that there is none.",
+  "sha256": "dd7eadb939fefffb0d4f920e9f5d5b0f3c69f769a311e9814451fea1688d2dce",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k02-3-en": {
+  "text": "No diagonal moves, no passing through blockages, and no wrapping around from one edge to the other.",
+  "sha256": "78207c649c0c7d39dc24b5029aab753f68d81cf9d03d3df3ad16991feaf44d2f",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k03-1-en": {
+  "text": "Lee's idea is a ripple: first mark the cells one step away, then those two steps away, growing layer by layer.",
+  "sha256": "28448baadb2af7a668c6e2d8c033fe532842e178e1972c5e6cee84c022074832",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k03-2-en": {
+  "text": "The number a cell receives the first time it is reached is its fewest steps from the start.",
+  "sha256": "ba8143332c6c205249859c0cc3686b97486e2fd5015ff97142844a038df0de56",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k03-3-en": {
+  "text": "On an open five by five grid, corner to corner takes eight steps. There are many shortest routes; which one we get depends only on the order we check neighbours.",
+  "sha256": "88a6e17c3c82fd81040b93eb1bd479047cea1ce28d437730fd11b94d632afac3",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k04-1-en": {
+  "text": "We need three things: a first-in first-out queue, a discovered set, and a parent table.",
+  "sha256": "b1a24ef851344bb7b5d5d87ee308afc8707fa342a0face46ee74c4aa5ed994d9",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k04-2-en": {
+  "text": "Take the cell at the front of the queue and look at its four neighbours in the order right, left, up, down.",
+  "sha256": "1a142ef385f13e8f19b34bf021fad9f7d07c62d5006cfc45e9564cdf7d3ca11a",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k04-3-en": {
+  "text": "Skip a neighbour that is outside, blocked, or already discovered. Otherwise record its distance plus one, set its parent to the current cell, and add it to the back.",
+  "sha256": "966485b9de2de4d6c82d9e8d959ab1e85453fe4c0cfea053a261e7983539f400",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k05-1-en": {
+  "text": "A four by three example: the start is bottom left, the goal bottom right, and a wall two cells high stands between.",
+  "sha256": "ea16ed81bf307efa19f4250943b8a0d269319f8aa25777b76f772f4680c11421",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k05-2-en": {
+  "text": "The distances grow layer by layer: zero, one, two. The wall blocks the two lower rows, so the wave must go around through the top row.",
+  "sha256": "f170c3fbe460ac49b7e50ed5cc3cef646b8b36f703d46a6f1e2ba367c811abd5",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k05-3-en": {
+  "text": "The goal leaves the queue with distance seven. Follow the parents back from the goal to the start, reverse the list, and that is the path.",
+  "sha256": "2b33d2fec97b16778c731caeba7a32bea2660aa4aac70857dc190d97fee035ee",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k06-1-en": {
+  "text": "Why is the first label the shortest? The queue only ever holds distances d and d plus one, so cells leave it in order of distance.",
+  "sha256": "fada6bb50c461eaab1005e53e2e8b7e97eca7030a06d447a62d0737111f56965",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k06-2-en": {
+  "text": "When a cell is first discovered, the cell before it is already at its shortest distance, so this one is too; later encounters are skipped.",
+  "sha256": "492d55f86f995df2316023d0a0b019b6af7dd30a9f2e91b2cd6f7a2ff0a4c90a",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k06-3-en": {
+  "text": "Each cell joins the queue at most once, each visit checks four neighbours, and the grid is finite, so the search always ends.",
+  "sha256": "61b698960abe7779b1c829235edac2ca5ba32c2464cf12cb14523b76a30d923e",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k07-1-en": {
+  "text": "Now a wall that leaves only one gap, at the top.",
+  "sha256": "f8de1239c793c9e95b92636428867373694ea3ad3007ba801b967dd37c421acc",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k07-2-en": {
+  "text": "The Manhattan distance is only four, yet the shortest route takes eight steps: the wave must reach the gap first.",
+  "sha256": "088f61f68fef7d28dfbdfa7d943c46517c9728a1f2dcce4faf18359a05ea263e",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k07-3-en": {
+  "text": "If a full column of wall cuts off the goal, the queue runs empty and the result is no path. That is a correct answer, not a crash.",
+  "sha256": "fd1fbf133f6f5b8949aea2d1029b6328bf394f5d5993d1818c88bee16a5361ae",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k08-1-en": {
+  "text": "Each cell is queued at most once and checks four neighbours: time big O of V plus E, which on a grid is big O of nx times ny, with big O of V extra space.",
+  "sha256": "397be3321ebcc5501e22cb74e8452ed640a419787826c64a6599ebac2cfc93e5",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k08-2-en": {
+  "text": "That assumes taking the front of the queue and checking a blockage are constant time, and the path is rebuilt once at the end.",
+  "sha256": "d723ac37766ec35c4782ae988087b10efdf34457d4ac21c84fb912df20a192f1",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k08-3-en": {
+  "text": "Copying the whole path into every queue entry, or deleting from the front of an array each time, breaks that bound.",
+  "sha256": "15ec5f110a0ef89851e01cb58745e7ce07dec65fa0f3908579a75ad99eab31d3",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k09-1-en": {
+  "text": "One: BFS grows layer by layer, and the first arrival is the fewest steps.",
+  "sha256": "6b02aadca4e14c424d5a89c4d1cb5347f1db4694da81b892f66a9b44d38a092c",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k09-2-en": {
+  "text": "Two: mark a cell discovered when it is queued; the parent table rebuilds the path at the end.",
+  "sha256": "f0aa542af171b5a7b2aa451e5f20c2d0a48c9fef32a924d46eb71444c7012680",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "concise-k09-3-en": {
+  "text": "Three: check bounds and blockages before testing whether start equals goal, and report no path honestly.",
+  "sha256": "9b3666e993329dfa9260bd903717789f40618352a321b7bc8cca0016356ddd84",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w01-1-en": {
+  "text": "This is the lab. On the left is the grid: hatched cells are blocked, the gold square is the start and the teal square is the goal. On the right are the queue, the pseudocode and the distance table.",
+  "sha256": "81240699888135b2776f7800102103255db376e5cf9d05157e3b430f77f8982a",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w02-1-en": {
+  "text": "Press Step: each press does one operation, either taking the front of the queue or checking one neighbour. The matching pseudocode line lights up and says why it was skipped or queued.",
+  "sha256": "181c6c9b926e33984a1f73869249c7a83363476ab7f9be9eac5641de6aec23b6",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w03-1-en": {
+  "text": "Press One layer and a whole wavefront appears. Outlined cells are queued but not yet expanded; filled cells have been expanded.",
+  "sha256": "cbb0cd8150719df28c1f34427b9e64cb4823fb98b2eeb0f58eea11d8321a56a9",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w04-1-en": {
+  "text": "Run to the end: the goal leaves the queue and the path is traced back along the parent arrows. The step count and the discovered and expanded counts are shown at the top right.",
+  "sha256": "6a0de5ce54e01e4d6348791356488c835e3d8bfadd1585c7b966933d86b173e1",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w05-1-en": {
+  "text": "Click a cell to add or remove a blockage. After an edit the old search is discarded, and the note below says how the path length changed and why.",
+  "sha256": "cf4f21b7f6e4a0ded5f0a2ade13eefd04495bc1231de56bb9f4b3d9dcad8233c",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w06-1-en": {
+  "text": "Drag the start or the goal, or use the keyboard or type coordinates. Wall the goal in and the result is no path.",
+  "sha256": "b875e30615f54fc9efb914065d3154b897825d29732167e04f12cf189929a47a",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w07-1-en": {
+  "text": "Press Snapshot, make one change, and compare side by side: the same scale, the changed cell marked, and the difference in length.",
+  "sha256": "3c64a4050f287748d6631a08319a1f338795fcfc67fd4d93b4ba179a566a2e40",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w08-1-en": {
+  "text": "Pause any frame in a film and press Open this frame in the lab: that frame's grid, queue and search progress come over exactly, and one click returns you to the film.",
+  "sha256": "31713aac8d348f3487f0155fea1592b0020ed02d10c00198fbbba816b4d98b1a",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ },
+ "lab-w09-1-en": {
+  "text": "Finally, the challenges and online Python: the path your function returns is drawn on the grid below and checked step by step for legality and length.",
+  "sha256": "929b4e91de33adbb29efbe90c7ebbc9e4a1dfb5135793ae24433179c753f3a94",
+  "seed": 7,
+  "engine": "VoxCPM2 · designed voice (A warm, clear female university lecturer, calm natural pace), cloned from media-source/voice/ref-en.wav · cfg 2.0 · 10 steps"
+ }
+}

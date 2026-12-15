@@ -96,15 +96,15 @@ try {
         localStorage.removeItem('lee04-ckpt');
         const P = window.leePlayer; P.checkpoints.reset(); P.checkpoints.setEnabled(true); await P.load('concise', 'zh');
         const clock = await fetch('data/films/concise.clock.zh.json').then(r => r.json());
-        const seg = clock.segments.find(s => s.id === 'k05');
+        const seg = clock.segments.find(s => s.id === 'k03');
         await new Promise(r => { P.video.addEventListener('seeked', r, {once: true}); P.video.currentTime = seg.start + 1; setTimeout(r, 3000); });
         await new Promise(r => setTimeout(r, 400));
         return {active: P.checkpoints.active?.id, paused: P.video.paused};
       });
-      assert.deepEqual(st, {active: 'queue', paused: true});
+      assert.deepEqual(st, {active: 'corner', paused: true});
       assert.ok(await page.isVisible('.ckpt-card'));
-      assert.ok(await page.isVisible('.try-panel .try-svg'));
-      const ans = await page.evaluate(() => window.leePlayer.checkpoints.points().find(p => p.id === 'queue').answer);
+      assert.ok(await page.isVisible('.try-panel .try-board svg'));
+      const ans = await page.evaluate(() => window.leePlayer.checkpoints.points().find(p => p.id === 'corner').answer);
       await page.click(`.ckpt [data-opt="${ans === 0 ? 1 : 0}"]`);
       assert.ok(!(await page.isVisible('.ckpt [data-ck-a="go"]')), 'no continue after a wrong answer');
       assert.match(await page.textContent('.ckpt-fb'), /还不对/);
@@ -120,7 +120,7 @@ try {
         await new Promise(r => setTimeout(r, 400));
         return P.checkpoints.active?.id;
       });
-      assert.equal(next, 'gap');
+      assert.equal(next, 'queue');
       await page.evaluate(() => window.leePlayer.checkpoints.setEnabled(false));
     });
     await check('film: try this frame hands the exact frame to the lab, and back returns', async () => {

@@ -130,5 +130,83 @@
   "sha256": "305366cdd94ff3c9c001117f474943da88e79f8011f4bf70ac10b60c125a500c",
   "seed": 7,
   "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k08-3-zh": {
+  "text": "如果每个队列项都拷一份整条路径，或者每次从数组头部删除，就达不到这个界。",
+  "sha256": "5620143adc333bff5988f985bd945214ac237bbbc7d66ba009d534ca062486da",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k09-1-zh": {
+  "text": "第一，BFS 一层层扩，第一次到达就是最少步数。",
+  "sha256": "f2b2cd492a074a057f80f08ca8f7af4db3a889d26cf87d78dd9ebe597b32b717",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k09-2-zh": {
+  "text": "第二，入队时就标记已发现；父格表在最后重建路径。",
+  "sha256": "9b2f5472ebc8146cb30135dd32d42df7f2af6a79e50bb4963e10f55b641f896d",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "concise-k09-3-zh": {
+  "text": "第三，先查越界和障碍，再判断起点是否就是终点；没有路，就如实报告。",
+  "sha256": "b096becf3137ca9961fa0834e5bbc70ccdc0624fff48f3a76cc996f602aa25ba",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w01-1-zh": {
+  "text": "这是实验台。左边是网格：带斜纹的是障碍，金色方块是起点，青色方块是终点。右边是队列、伪代码和距离表。",
+  "sha256": "fa17263e4615e4bdc62ee67404fbf0f09e8619aac02425675abb1b2e52108137",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w02-1-zh": {
+  "text": "按“单步”，每次只做一个操作：取出队首，或检查一个邻居。对应的伪代码行会亮起，并说明为什么跳过或入队。",
+  "sha256": "afc81af9b57feb002178777a01947e7d7418ab25b14d36790a79afedd4c486dc",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w03-1-zh": {
+  "text": "按“走完一层”，整层波前一起长出来。空心框是已入队、还没展开的格；实心的是已经展开过的格。",
+  "sha256": "90ab9e102c89f20eaca3f1a7e5a4e900f5a4cb82f0f9b096b35cfbb480301b46",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w04-1-zh": {
+  "text": "运行到底：终点出队，沿父格箭头倒着画出路径。步数、已发现和已展开的格数写在右上角。",
+  "sha256": "2a243f8e94cb119e216b35d167183413638a8e342a3cd4c001bcafe50a2e466a",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w05-1-zh": {
+  "text": "点一个格子就能放上或移走障碍。改动以后旧的搜索会作废，下面会说明路径长度怎样变了、为什么变。",
+  "sha256": "2336a7880e419ed340daacfb7a0adc19b8cc3b3fb87918eb6de7fa785968fe57",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w06-1-zh": {
+  "text": "拖动起点或终点，也可以用键盘或直接输入坐标。把终点围死，结果就是“没有路”。",
+  "sha256": "e784808d9a0ad0487cce33b433ad5530f40db8b44f7e7c569d822a0ddddc5523",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w07-1-zh": {
+  "text": "先按“存快照”，再改一处，就能并排比较：同一个比例，标出改了哪一格，长度差多少。",
+  "sha256": "50a3af7b87ff8ffd6c637afcea3fe0c3bb46e973a19b970f89e9da682abb04f5",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w08-1-zh": {
+  "text": "在影片里暂停任意一帧，点“在实验台中打开此帧”：那一帧的网格、队列和搜索进度原样搬进来，还能一键回到影片。",
+  "sha256": "01ca2db8fc81b3af3a7477f73e054a583fa504c4b90371c7262bd66a3986dc74",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
+ },
+ "lab-w09-1-zh": {
+  "text": "最后是挑战和在线 Python：你的函数返回的路径会画在下面的网格上，逐步检查是否合法、是否最短。",
+  "sha256": "78d98cd8c5c60228caa0e49e7bc90a9c13f83c9da0b592ca32d34af792fc4e9c",
+  "seed": 7,
+  "engine": "Qwen3-TTS-12Hz-1.7B-CustomVoice · speaker serena · instruct: 像一位温和、清晰的大学老师在讲课，语速适中，自然地停顿。"
  }
 }

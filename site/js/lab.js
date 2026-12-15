@@ -164,7 +164,7 @@ export function createLab(root, {fixtures, text, lang, onChange = () => {}}) {
     countOp('move');
     return edit(t.maze, 'move');
   }
-  const geo = () => gridGeometry(st.maze, {width: W, height: H, pad: 40, padTop: 70, padLeft: 58, padBottom: 52});
+  const geo = () => gridGeometry(st.maze, {width: W, height: H, pad: 40, padTop: 70, padLeft: 58, padBottom: 52, maxCell: 200});
   const cellAt = ev => {
     const svg = boardEl.querySelector('svg'), rect = svg.getBoundingClientRect();
     return geo().toCell((ev.clientX - rect.left) * W / rect.width, (ev.clientY - rect.top) * H / rect.height);

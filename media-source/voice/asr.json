@@ -1,0 +1,569 @@
+{
+ "recogniser": "openai/whisper-small",
+ "summary": {
+  "zh": 0.2761,
+  "en": 0.014
+ },
+ "rows": [
+  {
+   "take": "concise-k01-1-zh",
+   "ref": "这一讲：在有障碍的布线网格上，为一条线找最短的走法。这就是 Lee 迷宫布线，也就是广度优先搜索，BFS。",
+   "hyp": "這一角,在有障礙的不限網格上,為一條線找最短的走法。這就是利弥功不限,也就是廣督優先搜索BFS。",
+   "errors": 20,
+   "len": 45,
+   "rate": 0.444
+  },
+  {
+   "take": "concise-k01-2-zh",
+   "ref": "详细布线时，线只能沿格子走，不能穿过障碍；我们要的是步数最少的那条路。",
+   "hyp": "詳細部線時,線只能沿格子走,不能穿過障礙。我們要的是部數最少的那條路。",
+   "errors": 12,
+   "len": 31,
+   "rate": 0.387
+  },
+  {
+   "take": "concise-k02-1-zh",
+   "ref": "把布线区域切成格子。每个空格是一个顶点，上下左右相邻的两个空格之间走一步，代价都是一。",
+   "hyp": "把布线区域切成格子每个空格是一个顶点上下左右相离的两个空格之间走一步代价都是一",
+   "errors": 1,
+   "len": 39,
+   "rate": 0.026
+  },
+  {
+   "take": "concise-k02-2-zh",
+   "ref": "输入：网格大小、起点、终点和障碍格。输出：一条最短路径，或者明确地报告没有路。",
+   "hyp": "输入网格大小,起点,终点和障碍格。输出一条最短路径,或者明确的报告没有路过。",
+   "errors": 2,
+   "len": 32,
+   "rate": 0.062
+  },
+  {
+   "take": "concise-k02-3-zh",
+   "ref": "不能斜着走，不能穿过障碍，也不能从一边绕到另一边。",
+   "hyp": "不能斜著走,不能穿過障礙,也不能從一邊繞到另一邊。",
+   "errors": 7,
+   "len": 22,
+   "rate": 0.318
+  },
+  {
+   "take": "concise-k03-1-zh",
+   "ref": "Lee 的想法像水波：先标出一步能到的格子，再标两步能到的，一层一层往外扩。",
+   "hyp": "利益的想法向水波,先飙出一不能到的格子,再飙两不能到的,一层一层往外扣。",
+   "errors": 9,
+   "len": 33,
+   "rate": 0.273
+  },
+  {
+   "take": "concise-k03-2-zh",
+   "ref": "每个格子第一次被标上的数字，就是它离起点的最少步数。",
+   "hyp": "每個格子,第一次被標上的數字,就是它離起點的最少部數。",
+   "errors": 7,
+   "len": 24,
+   "rate": 0.292
+  },
+  {
+   "take": "concise-k03-3-zh",
+   "ref": "在五乘五的空网格里，角到角要八步；最短路有很多条，挑哪一条只取决于检查邻居的顺序。",
+   "hyp": "在5×5的空网格里,脚到脚要八步。最短路有很多条,挑哪一条只取决于检查邻居的顺序。",
+   "errors": 3,
+   "len": 37,
+   "rate": 0.081
+  },
+  {
+   "take": "concise-k04-1-zh",
+   "ref": "实现要三样东西：一个先进先出的队列，一张已发现表，一张父格表。",
+   "hyp": "實現要三樣東西一個先進先出的對聯一張已發現表一張副格表",
+   "errors": 13,
+   "len": 27,
+   "rate": 0.481
+  },
+  {
+   "take": "concise-k04-2-zh",
+   "ref": "从队首取出一个格，按右、左、上、下的顺序看它的四个邻居。",
+   "hyp": "从对手取出一个格按右左上下的顺序看他的四个邻距",
+   "errors": 4,
+   "len": 23,
+   "rate": 0.174
+  },
+  {
+   "take": "concise-k04-3-zh",
+   "ref": "出界的、是障碍的、已经发现过的，跳过；否则记下距离加一、父格是当前格，放到队尾。",
+   "hyp": "初屆的是障碍的,已經發現過的,跳過否則記下,距離家衣副閣,是當前閣放到對位",
+   "errors": 18,
+   "len": 33,
+   "rate": 0.545
+  },
+  {
+   "take": "concise-k05-1-zh",
+   "ref": "看一个四乘三的小例子：起点在左下，终点在右下，中间有一堵两格高的墙。",
+   "hyp": "看一個四成三的小粒子,起點在左下,終點在右下,中間有一堵兩格高的牆。",
+   "errors": 9,
+   "len": 30,
+   "rate": 0.3
+  },
+  {
+   "take": "concise-k05-2-zh",
+   "ref": "距离一层层长出来：零、一、二。墙挡住了下面两行，波只能从最上面一行绕过去。",
+   "hyp": "距离一层层长出来,零,一,二,墙挡住了下面两行,波只能从最上面一行绕过去。",
+   "errors": 0,
+   "len": 31,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k05-3-zh",
+   "ref": "终点出队时距离是七。沿父格从终点倒着走回起点，再倒过来，就是路径。",
+   "hyp": "終點出隊時距離是7,嚴復格從終點到這走回起點,再到過來就是路徑",
+   "errors": 17,
+   "len": 29,
+   "rate": 0.586
+  },
+  {
+   "take": "concise-k06-1-zh",
+   "ref": "为什么第一次标上的就是最短？队列里的距离只会是 d 或 d 加一，所以格子按距离从小到大出队。",
+   "hyp": "為什麼第一次標上的就是最短?對列裡的距離只會是D或D加1,所以格三距離從小到大出隊。",
+   "errors": 12,
+   "len": 40,
+   "rate": 0.3
+  },
+  {
+   "take": "concise-k06-2-zh",
+   "ref": "一个格第一次被发现时，它的前一格已经是最短的，所以它也是最短；以后再碰到它，直接跳过。",
+   "hyp": "一個個第一次被發現時,他的前一格已經是最短的,所以他也是最短,以後再碰到他,直接跳過。",
+   "errors": 11,
+   "len": 38,
+   "rate": 0.289
+  },
+  {
+   "take": "concise-k06-3-zh",
+   "ref": "每个格最多入队一次，每次看四个邻居，网格又是有限的，所以搜索一定会结束。",
+   "hyp": "每個格最多入隊一次,每次看四個鄰居,網格又是有限的,所以搜索一定會結束",
+   "errors": 7,
+   "len": 32,
+   "rate": 0.219
+  },
+  {
+   "take": "concise-k07-1-zh",
+   "ref": "再看一堵墙：它只在最上面留了一个缺口。",
+   "hyp": "再看一堵墙,他只在最上面留了一個缺口。",
+   "errors": 2,
+   "len": 17,
+   "rate": 0.118
+  },
+  {
+   "take": "concise-k07-2-zh",
+   "ref": "曼哈顿距离只有四，最短路却要八步：波必须先绕到缺口。",
+   "hyp": "馬哈頓距離只有四,最短路卻要八步。不過必須先繞到缺口。",
+   "errors": 8,
+   "len": 23,
+   "rate": 0.348
+  },
+  {
+   "take": "concise-k07-3-zh",
+   "ref": "如果终点被整列墙隔开，队列会被取空，结果是没有路。这是正确的答案，不是程序出错。",
+   "hyp": "如果終點被整列牆隔開,對列會被取空,結果是沒有路,這是正確的答案,不是程序出錯。",
+   "errors": 11,
+   "len": 35,
+   "rate": 0.314
+  },
+  {
+   "take": "concise-k08-1-zh",
+   "ref": "每个格最多入队一次，每次检查四个邻居：时间是 O，V 加 E，在网格上就是 O，nx 乘 ny；额外空间是 O，V。",
+   "hyp": "每個格最多入對一次,每次檢查四個鄰居。時間是OV加E,在網格上就是OnX乘內外,額外空間是OV。",
+   "errors": 12,
+   "len": 43,
+   "rate": 0.279
+  },
+  {
+   "take": "concise-k08-2-zh",
+   "ref": "前提是：取队首和查障碍都是常数时间，路径只在最后重建一次。",
+   "hyp": "前提是,取對手和茶障礙都是常數時間,路徑只在最後重建一次。",
+   "errors": 9,
+   "len": 26,
+   "rate": 0.346
+  },
+  {
+   "take": "concise-k08-3-zh",
+   "ref": "如果每个队列项都拷一份整条路径，或者每次从数组头部删除，就达不到这个界。",
+   "hyp": "如果每個對列向都靠一份整條路徑,或者每次從樹組頭部刪除,就打不到這個界。",
+   "errors": 14,
+   "len": 33,
+   "rate": 0.424
+  },
+  {
+   "take": "concise-k09-1-zh",
+   "ref": "第一，BFS 一层层扩，第一次到达就是最少步数。",
+   "hyp": "第一,BFS一層層擴,第一次到達就是最少部署。",
+   "errors": 6,
+   "len": 20,
+   "rate": 0.3
+  },
+  {
+   "take": "concise-k09-2-zh",
+   "ref": "第二，入队时就标记已发现；父格表在最后重建路径。",
+   "hyp": "第二,入队时就标记已发现,副歌表在最后重建路径。",
+   "errors": 2,
+   "len": 21,
+   "rate": 0.095
+  },
+  {
+   "take": "concise-k09-3-zh",
+   "ref": "第三，先查越界和障碍，再判断起点是否就是终点；没有路，就如实报告。",
+   "hyp": "第三,先查月界和障碍,再判断起点是否就是终点。没有路,就如是报告。",
+   "errors": 2,
+   "len": 28,
+   "rate": 0.071
+  },
+  {
+   "take": "lab-w01-1-zh",
+   "ref": "这是实验台。左边是网格：带斜纹的是障碍，金色方块是起点，青色方块是终点。右边是队列、伪代码和距离表。",
+   "hyp": "这是实验台,左边是网格,带鞋闻的是障碍,金色方块是起点,青色方块是终点,右边是对列、伟大马和距离表。",
+   "errors": 6,
+   "len": 43,
+   "rate": 0.14
+  },
+  {
+   "take": "lab-w02-1-zh",
+   "ref": "按“单步”，每次只做一个操作：取出队首，或检查一个邻居。对应的伪代码行会亮起，并说明为什么跳过或入队。",
+   "hyp": "按单步每次只做一个操作取出对手或检查一个邻居对应的伟代马航会亮起并说明为什么跳过或入队",
+   "errors": 5,
+   "len": 43,
+   "rate": 0.116
+  },
+  {
+   "take": "lab-w03-1-zh",
+   "ref": "按“走完一层”，整层波前一起长出来。空心框是已入队、还没展开的格；实心的是已经展开过的格。",
+   "hyp": "按走完一層,整層波前一旗長出來,空心礦是已入對,還沒展開的格,實心的是已經展開過的格。",
+   "errors": 14,
+   "len": 38,
+   "rate": 0.368
+  },
+  {
+   "take": "lab-w04-1-zh",
+   "ref": "运行到底：终点出队，沿父格箭头倒着画出路径。步数、已发现和已展开的格数写在右上角。",
+   "hyp": "运行到底 终点出队 沿副阁箭头倒着画出路径部术已发现和已展开的格术写在右上角",
+   "errors": 5,
+   "len": 36,
+   "rate": 0.139
+  },
+  {
+   "take": "lab-w05-1-zh",
+   "ref": "点一个格子就能放上或移走障碍。改动以后旧的搜索会作废，下面会说明路径长度怎样变了、为什么变。",
+   "hyp": "扁一個格子就能放上或移走障礙改動以後舊的搜索會作廢下面會說明路徑長度怎樣變了為什麼變",
+   "errors": 17,
+   "len": 42,
+   "rate": 0.405
+  },
+  {
+   "take": "lab-w06-1-zh",
+   "ref": "拖动起点或终点，也可以用键盘或直接输入坐标。把终点围死，结果就是“没有路”。",
+   "hyp": "拖動起點或終點也可以用鍵盤或直接輸入坐標把終點圍死結果就是沒有路",
+   "errors": 13,
+   "len": 32,
+   "rate": 0.406
+  },
+  {
+   "take": "lab-w07-1-zh",
+   "ref": "先按“存快照”，再改一处，就能并排比较：同一个比例，标出改了哪一格，长度差多少。",
+   "hyp": "先按存快照,再改一处,就能並排比較。同一個比例,標出改了哪一個,長度差多少。",
+   "errors": 6,
+   "len": 32,
+   "rate": 0.188
+  },
+  {
+   "take": "lab-w08-1-zh",
+   "ref": "在影片里暂停任意一帧，点“在实验台中打开此帧”：那一帧的网格、队列和搜索进度原样搬进来，还能一键回到影片。",
+   "hyp": "在影片裡暫停任意一針,點在實驗台中打開此針。那一針的網格、對列和搜索進度原樣搬進來,還能一鍵回到影片。",
+   "errors": 17,
+   "len": 46,
+   "rate": 0.37
+  },
+  {
+   "take": "lab-w09-1-zh",
+   "ref": "最后是挑战和在线 Python：你的函数返回的路径会画在下面的网格上，逐步检查是否合法、是否最短。",
+   "hyp": "最後是挑戰和在線拍桑。你的韓數返回的路徑會畫在下面的網格上。逐步檢查是否合法,是否最短。",
+   "errors": 16,
+   "len": 44,
+   "rate": 0.364
+  },
+  {
+   "take": "concise-k01-1-en",
+   "ref": "This lesson: find the shortest way for a wire across a routing grid with blockages. That is Lee maze routing, which is breadth-first search, BFS.",
+   "hyp": "This lesson, find the shortest way for a wire across a routing grid with blockages. That is Lee, maze routing, which is breadth-first search, BFS.",
+   "errors": 0,
+   "len": 115,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k01-2-en",
+   "ref": "In detailed routing a wire moves along grid cells and may not pass through a blockage; we want the route with the fewest steps.",
+   "hyp": "In detailed routing, a wire moves along grid cells and may not pass through a blockage. We want the route with the fewest steps.",
+   "errors": 0,
+   "len": 102,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k02-1-en",
+   "ref": "Cut the routing area into cells. Every free cell is a vertex, and one step between two side-by-side free cells costs 1.",
+   "hyp": "Cut the routing area into cells. Every free cell is a vertex, and one step between two side-by-side free cells costs one.",
+   "errors": 0,
+   "len": 89,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k02-2-en",
+   "ref": "Input: the grid size, a start, a goal and the blocked cells. Output: a shortest path, or a clear report that there is none.",
+   "hyp": "input, the grid size, a start, a goal, and the blocked cells, output, a shortest path, or a clear report that there is none.",
+   "errors": 0,
+   "len": 93,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k02-3-en",
+   "ref": "No diagonal moves, no passing through blockages, and no wrapping around from one edge to the other.",
+   "hyp": "No diagonal moves, no passing through blockages, and no wrapping around from one edge to the other.",
+   "errors": 0,
+   "len": 78,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k03-1-en",
+   "ref": "Lee's idea is a ripple: first mark the cells one step away, then those two steps away, growing layer by layer.",
+   "hyp": "Lee's idea is a ripple. First mark the cells one step away, then those two steps away, growing layer by layer.",
+   "errors": 0,
+   "len": 82,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k03-2-en",
+   "ref": "The number a cell receives the first time it is reached is its fewest steps from the start.",
+   "hyp": "The number a cell receives the first time it is reached is its fewest steps from the start.",
+   "errors": 0,
+   "len": 73,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k03-3-en",
+   "ref": "On an open five by five grid, corner to corner takes eight steps. There are many shortest routes; which one we get depends only on the order we check neighbours.",
+   "hyp": "On an open 5x5 grid, corner to corner takes 8 steps. There are many shortest routes. Which one we get depends only on the order we check neighbors.",
+   "errors": 3,
+   "len": 116,
+   "rate": 0.026
+  },
+  {
+   "take": "concise-k04-1-en",
+   "ref": "We need three things: a first-in first-out queue, a discovered set, and a parent table.",
+   "hyp": "We need three things. A first in, first out queue, a discovered set, and a parent table.",
+   "errors": 0,
+   "len": 63,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k04-2-en",
+   "ref": "Take the cell at the front of the queue and look at its four neighbours in the order right, left, up, down.",
+   "hyp": "Take the cell at the front of the queue and look at its four neighbors in the order right, left, up, down.",
+   "errors": 1,
+   "len": 79,
+   "rate": 0.013
+  },
+  {
+   "take": "concise-k04-3-en",
+   "ref": "Skip a neighbour that is outside, blocked, or already discovered. Otherwise record its distance plus one, set its parent to the current cell, and add it to the back.",
+   "hyp": "Skip a neighbor that is outside, blocked or already discovered. Otherwise, record its distance plus one, set its parent to the current cell and add it to the back.",
+   "errors": 1,
+   "len": 129,
+   "rate": 0.008
+  },
+  {
+   "take": "concise-k05-1-en",
+   "ref": "A four by three example: the start is bottom left, the goal bottom right, and a wall two cells high stands between.",
+   "hyp": "A 4x3 example, the start is bottom left, the goal bottom right, and a wall 2-cells high stands between.",
+   "errors": 2,
+   "len": 81,
+   "rate": 0.025
+  },
+  {
+   "take": "concise-k05-2-en",
+   "ref": "The distances grow layer by layer: zero, one, two. The wall blocks the two lower rows, so the wave must go around through the top row.",
+   "hyp": "The distances grow layer by layer, 0, 1, 2. The wall blocks the two lower rows, so the wave must go around through the top row.",
+   "errors": 0,
+   "len": 94,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k05-3-en",
+   "ref": "The goal leaves the queue with distance seven. Follow the parents back from the goal to the start, reverse the list, and that is the path.",
+   "hyp": "The goal leaves the cue with distance 7. Follow the parents back from the goal to the start, reverse the list, and that is the path.",
+   "errors": 3,
+   "len": 105,
+   "rate": 0.029
+  },
+  {
+   "take": "concise-k06-1-en",
+   "ref": "Why is the first label the shortest? The queue only ever holds distances d and d plus one, so cells leave it in order of distance.",
+   "hyp": "Y is the first label the shortest. The Q only ever holds distances, D and D plus 1, so cells leave it in order of distance.",
+   "errors": 6,
+   "len": 100,
+   "rate": 0.06
+  },
+  {
+   "take": "concise-k06-2-en",
+   "ref": "When a cell is first discovered, the cell before it is already at its shortest distance, so this one is too; later encounters are skipped.",
+   "hyp": "When a cell is first discovered, the cell before it is already at its shortest distance, so this one is too. Later encounters are skipped.",
+   "errors": 0,
+   "len": 108,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k06-3-en",
+   "ref": "Each cell joins the queue at most once, each visit checks four neighbours, and the grid is finite, so the search always ends.",
+   "hyp": "Each cell joins the queue at most once. Each visit checks four neighbors, and the grid is finite, so the search always ends.",
+   "errors": 1,
+   "len": 96,
+   "rate": 0.01
+  },
+  {
+   "take": "concise-k07-1-en",
+   "ref": "Now a wall that leaves only one gap, at the top.",
+   "hyp": "Now a wall that leaves only one gap at the top.",
+   "errors": 0,
+   "len": 34,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k07-2-en",
+   "ref": "The Manhattan distance is only four, yet the shortest route takes eight steps: the wave must reach the gap first.",
+   "hyp": "The Manhattan distance is only four, yet the shortest route takes eight steps. The wave must reach the gap first.",
+   "errors": 0,
+   "len": 84,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k07-3-en",
+   "ref": "If a full column of wall cuts off the goal, the queue runs empty and the result is no path. That is a correct answer, not a crash.",
+   "hyp": "If a full column of wall cuts off the goal, the queue runs empty and the result is no path. That is a correct answer, not a crash.",
+   "errors": 0,
+   "len": 99,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k08-1-en",
+   "ref": "Each cell is queued at most once and checks four neighbours: time big O of V plus E, which on a grid is big O of nx times ny, with big O of V extra space.",
+   "hyp": "Each cell is cued at most ones and checks for neighbors, time big O of V plus E, which on a grid is big O of Nx times Ny, with big O of V extra space.",
+   "errors": 9,
+   "len": 112,
+   "rate": 0.08
+  },
+  {
+   "take": "concise-k08-2-en",
+   "ref": "That assumes taking the front of the queue and checking a blockage are constant time, and the path is rebuilt once at the end.",
+   "hyp": "That assumes taking the front of the queue and checking a blockage are constant time, and the path is rebuilt once at the end.",
+   "errors": 0,
+   "len": 101,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k08-3-en",
+   "ref": "Copying the whole path into every queue entry, or deleting from the front of an array each time, breaks that bound.",
+   "hyp": "Copying the whole path into every queue entry or deleting from the front of an array each time breaks that bound.",
+   "errors": 0,
+   "len": 92,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k09-1-en",
+   "ref": "One: BFS grows layer by layer, and the first arrival is the fewest steps.",
+   "hyp": "1. BFS grows layer by layer, and the first arrival is the fewest steps.",
+   "errors": 0,
+   "len": 55,
+   "rate": 0.0
+  },
+  {
+   "take": "concise-k09-2-en",
+   "ref": "Two: mark a cell discovered when it is queued; the parent table rebuilds the path at the end.",
+   "hyp": "2. Marcosel discovered when it is cued. The parent table rebuilds the path at the end.",
+   "errors": 7,
+   "len": 71,
+   "rate": 0.099
+  },
+  {
+   "take": "concise-k09-3-en",
+   "ref": "Three: check bounds and blockages before testing whether start equals goal, and report no path honestly.",
+   "hyp": "3. Check Bounds and Blockages before testing whether start equals goal and report no path honestly.",
+   "errors": 0,
+   "len": 82,
+   "rate": 0.0
+  },
+  {
+   "take": "lab-w01-1-en",
+   "ref": "This is the lab. On the left is the grid: hatched cells are blocked, the gold square is the start and the teal square is the goal. On the right are the queue, the pseudocode and the distance table.",
+   "hyp": "This is the lab. On the left is the grid. Hatched cells are blocked. The gold square is the start and the teal square is the goal. On the right are the Q, the pseudocode and the distance table.",
+   "errors": 4,
+   "len": 153,
+   "rate": 0.026
+  },
+  {
+   "take": "lab-w02-1-en",
+   "ref": "Press Step: each press does one operation, either taking the front of the queue or checking one neighbour. The matching pseudocode line lights up and says why it was skipped or queued.",
+   "hyp": "Press step, each press does one operation, either taking the front of the cue or checking one neighbor. The matching pseudocode line lights up and says why it was skipped or cued.",
+   "errors": 7,
+   "len": 145,
+   "rate": 0.048
+  },
+  {
+   "take": "lab-w03-1-en",
+   "ref": "Press One layer and a whole wavefront appears. Outlined cells are queued but not yet expanded; filled cells have been expanded.",
+   "hyp": "Press one layer and a whole wave front appears. Outline cells are cued but not yet expanded. Filled cells have been expanded.",
+   "errors": 4,
+   "len": 102,
+   "rate": 0.039
+  },
+  {
+   "take": "lab-w04-1-en",
+   "ref": "Run to the end: the goal leaves the queue and the path is traced back along the parent arrows. The step count and the discovered and expanded counts are shown at the top right.",
+   "hyp": "Run to the end, the goal leaves the queue and the path is traced back along the parent arrows. The step count and the discovered and expanded counts are shown at the top right.",
+   "errors": 0,
+   "len": 140,
+   "rate": 0.0
+  },
+  {
+   "take": "lab-w05-1-en",
+   "ref": "Click a cell to add or remove a blockage. After an edit the old search is discarded, and the note below says how the path length changed and why.",
+   "hyp": "Click a cell to add or remove a blockage. After an edit, the old search is discarded, and the note below says how the path length changed and why.",
+   "errors": 0,
+   "len": 114,
+   "rate": 0.0
+  },
+  {
+   "take": "lab-w06-1-en",
+   "ref": "Drag the start or the goal, or use the keyboard or type coordinates. Wall the goal in and the result is no path.",
+   "hyp": "Drag the start or the goal, or use the keyboard or type coordinates. Wall the goal in and the result is no path.",
+   "errors": 0,
+   "len": 87,
+   "rate": 0.0
+  },
+  {
+   "take": "lab-w07-1-en",
+   "ref": "Press Snapshot, make one change, and compare side by side: the same scale, the changed cell marked, and the difference in length.",
+   "hyp": "Press Snapshot, make one change, and compare side by side. The same scale, the changed cell marked, and the difference in length.",
+   "errors": 0,
+   "len": 100,
+   "rate": 0.0
+  },
+  {
+   "take": "lab-w08-1-en",
+   "ref": "Pause any frame in a film and press Open this frame in the lab: that frame's grid, queue and search progress come over exactly, and one click returns you to the film.",
+   "hyp": "Pause any frame in a film and press open this frame in the lab. That frame's grid, queue, and search progress come over exactly, and one click returns you to the film.",
+   "errors": 0,
+   "len": 129,
+   "rate": 0.0
+  },
+  {
+   "take": "lab-w09-1-en",
+   "ref": "Finally, the challenges and online Python: the path your function returns is drawn on the grid below and checked step by step for legality and length.",
+   "hyp": "Finally, the challenges and online Python, the path your function returns, is drawn on the grid below and checked step by step for legality and length.",
+   "errors": 0,
+   "len": 122,
+   "rate": 0.0
+  }
+ ]
+}
